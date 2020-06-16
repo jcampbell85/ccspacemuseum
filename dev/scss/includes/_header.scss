@@ -92,11 +92,25 @@
     &:hover::before{
       left: 12px;
     }
+
+    &:active,
+    &.active{
+      background-color: #f8f9fa;
+    }
   }
 }
 
-@include media-breakpoint-down(lg){
+@include media-breakpoint-down(md){
   #header .navbar-nav{
     padding-top: 25px;
+  }
+
+  #header-nav{
+    .dropdown-menu{
+      border: none;
+    }
+    .dropdown-item{
+      white-space: normal;
+    }
   }
 }

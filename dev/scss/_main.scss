@@ -12,6 +12,22 @@ button{
   transition: all .2s ease;
 }
 
+h1{
+  font-size: 2.8125rem;
+  font-weight: $font-weight-bold;
+  color: $color-main;
+}
+h2{
+  font-size: 2.25rem;
+  font-weight: $font-weight-bold;
+  color: $color-alt;
+}
+h3{
+  font-size: 1.5625rem;
+  font-weight: $font-weight-medium;
+  color: $color-alt;
+}
+
 .btn-main{
   display: inline-block;
   background-color: #fff;
@@ -20,6 +36,7 @@ button{
   padding: 5px 25px;
   font-size: 1.25rem;
   text-transform: uppercase;
+  border-radius: 5px;
 
   &:hover,
   &:focus{
@@ -52,4 +69,9 @@ button{
       color: $color-alt;
     }
   }
+}
+
+#main{
+  padding-top: 40px;
+  padding-bottom: 40px;
 }

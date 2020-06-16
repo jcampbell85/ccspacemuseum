@@ -5,11 +5,24 @@
     background-position: center center;
     padding-top: 100px;
     padding-bottom: 100px;
+
+    &::after{
+      content: "";
+      position: absolute;
+      height: 100%;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1;
+      background-color: rgba(0, 0, 0, .2);
+    }
   }
 
   .hero-caption{
     color: #fff;
     max-width: 765px;
+    position: relative;
+    z-index: 5;
 
     .title{
       text-align: right;
@@ -17,6 +30,7 @@
       h1{
         font-size: 2.25rem;
         font-weight: $font-weight-medium;
+        color: #fff;
       }
     }
     .message{
@@ -51,6 +65,19 @@
 
       &.swiper-pagination-bullet-active>span{
         opacity: 1;
+      }
+    }
+  }
+}
+
+@include media-breakpoint-down(sm){
+  #hero{
+    .hero-caption{
+      .message{
+        text-align: center;
+      }
+      .title{
+        text-align: center;
       }
     }
   }

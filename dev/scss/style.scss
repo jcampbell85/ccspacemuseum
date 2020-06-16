@@ -27,5 +27,10 @@
 /*************************************
 * scss partial files
 *************************************/
+/* modules */
+@import "includes/text-over-image";
+
+/* sections */
 @import "includes/header";
 @import "includes/hero";
+@import "includes/homepage";

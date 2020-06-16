@@ -8,6 +8,7 @@ jQuery(document).ready(function($){
   var heroSlider = new Swiper('#hero .swiper-container', {
     //autoplay: true,
     loop: true,
+    autoHeight: true,
     pagination: {
       el: '.swiper-pagination',
       clickable: true,
