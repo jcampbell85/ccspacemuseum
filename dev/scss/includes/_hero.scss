@@ -1,0 +1,57 @@
+#hero{
+  .swiper-slide{
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+
+  .hero-caption{
+    color: #fff;
+    max-width: 765px;
+
+    .title{
+      text-align: right;
+
+      h1{
+        font-size: 2.25rem;
+        font-weight: $font-weight-medium;
+      }
+    }
+    .message{
+      text-align: left;
+      font-size: 2.8125rem;
+      line-height: 1.2em;
+      font-weight: $font-weight-bold;
+    }
+
+    .btn-main{
+      margin-top: 15px;
+    }
+  }
+
+  .swiper-pagination{
+    .swiper-pagination-bullet{
+      height: 22px;
+      width: 22px;
+      background-color: transparent;
+      opacity: 1;
+      border: 1px solid #fff;
+
+      &>span{
+        height: 12px;
+        width: 12px;
+        display: block;
+        background-color: #fff;
+        border-radius: 50%;
+        margin: 4px;
+        opacity: 0;
+      }
+
+      &.swiper-pagination-bullet-active>span{
+        opacity: 1;
+      }
+    }
+  }
+}

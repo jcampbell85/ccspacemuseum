@@ -11,3 +11,45 @@ input[type="submit"],
 button{
   transition: all .2s ease;
 }
+
+.btn-main{
+  display: inline-block;
+  background-color: #fff;
+  color: $color-alt;
+  border: 2px solid $color-alt;
+  padding: 5px 25px;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+
+  &:hover,
+  &:focus{
+    text-decoration: none;
+    background-color: $color-alt;
+    color: #fff;
+  }
+
+  &.btn-transparent{
+    background-color: transparent;
+    color: #fff;
+    border-color: #fff;
+
+    &:hover,
+    &:focus{
+      text-decoration: none;
+      background-color: #fff;
+      color: $color-main;
+    }
+  }
+
+  &.btn-alt{
+    background-color: $color-alt;
+    color: #fff;
+
+    &:hover,
+    &:focus{
+      text-decoration: none;
+      background-color: #fff;
+      color: $color-alt;
+    }
+  }
+}
