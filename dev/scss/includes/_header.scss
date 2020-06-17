@@ -47,6 +47,8 @@
     font-size: 1.25rem;
     text-transform: uppercase;
     color: $color-main;
+    font-weight: $font-weight-normal;
+    text-decoration: none;
 
     &::before{
       content: attr(title);
@@ -78,6 +80,8 @@
     color: $color-main;
     position: relative;
     padding-left: 45px;
+    font-weight: $font-weight-normal;
+    text-decoration: none;
 
     &::before{
       @extend .fas;

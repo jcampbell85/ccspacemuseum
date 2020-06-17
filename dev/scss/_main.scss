@@ -6,6 +6,17 @@ body{
   max-width: 1400px;
 }
 
+a{
+  color: $color-gray;
+  font-weight: $font-weight-bold;
+  text-decoration: underline;
+
+  &:hover,
+  &:focus{
+    color: $color-main;
+  }
+}
+
 a,
 input[type="submit"],
 button{
@@ -34,9 +45,12 @@ h3{
   color: $color-alt;
   border: 2px solid $color-alt;
   padding: 5px 25px;
-  font-size: 1.25rem;
+  font-size: 1rem;
   text-transform: uppercase;
   border-radius: 5px;
+  font-weight: $font-weight-normal;
+  text-decoration: none;
+  text-align: center;
 
   &:hover,
   &:focus{
@@ -74,4 +88,26 @@ h3{
 #main{
   padding-top: 40px;
   padding-bottom: 40px;
+}
+
+.left-border{
+  border-left: 3px solid $color-alt;
+}
+
+.social{
+  .social-icon{
+    width: 24px;
+    height: 24px;
+    fill: $color-main;
+  }
+  a{
+    text-decoration: none;
+
+    &:hover,
+    &:focus{
+      .social-icon{
+        fill: $color-alt;
+      }
+    }
+  }
 }

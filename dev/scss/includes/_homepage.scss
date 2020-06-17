@@ -1,0 +1,155 @@
+.address-with-marker{
+  margin-top: 40px;
+  color: $color-gray;
+  font-weight: $font-weight-normal;
+  display: block;
+  text-decoration: none;
+
+  .number-marker{
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  svg.address-marker{
+    height: 75px;
+    width: 75px;
+    fill: $color-main;
+  }
+
+  address{
+    display: inline-block;
+    vertical-align: middle;
+    margin-bottom: 0;
+  }
+
+  @include media-breakpoint-down(sm){
+    .number-marker{
+      vertical-align: top;
+    }
+
+    svg.address-marker{
+      height: 30px;
+      width: 30px;
+    }
+  }
+}
+
+.image-title-learn-more{
+  margin-top: 40px;
+
+  @include media-breakpoint-down(sm){
+
+    .left-border{
+      border-left: none;
+      border-top: 3px solid $color-alt;
+      margin-top: 10px;
+      text-align: center;
+    }
+  }
+}
+
+#archive-galleries{
+  margin-top: 60px;
+}
+.archive-gallery{
+  h3{
+    font-size: 1.25rem;
+  }
+
+  .arrow-icon{
+    fill: #fff;
+    width: 24px;
+    height: 24px;
+    margin-left:15px;
+  }
+
+  &#gallery-1{
+    width: 100%;
+    height: 450px;
+
+    h3{
+      font-size: 1.5625rem;
+    }
+
+    &:hover{
+      h3{
+        font-size: 3.5625rem;
+      }
+    }
+  }
+
+  &#gallery-2{
+    width: 100%;
+    height: 290px;
+  }
+
+  &#gallery-3{
+    width: 100%;
+    height: 290px;
+  }
+
+  &#gallery-4{
+    width: 100%;
+    height: 140px;
+  }
+
+  &#gallery-5{
+    width: 100%;
+    height: 140px;
+    background-color: $color-main;
+
+    h3{
+      font-size: 1rem;
+    }
+
+    svg.search-icon{
+      fill: #fff;
+      height: 30px;
+      width: 30px;
+      display: block;
+      margin: 0px auto 5px;
+    }
+
+    &:hover{
+      .caption{
+        top: 50%;
+        transform: translateY(-50%);
+        text-align: center;
+      }
+    }
+  }
+}
+
+#reach-out-cards{
+  margin-top: 60px;
+
+  .reach-out-card{
+    padding-left: 25px;
+    padding-right: 25px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .reach-out-card__footer{
+    .btn-main{
+      margin-bottom: 15px;
+    }
+
+    p{
+      margin-bottom: 0;
+    }
+  }
+
+  @include media-breakpoint-down(sm){
+    .left-border{
+      border: none;
+    }
+
+    .reach-out-card{
+      display: block;
+      margin-bottom: 40px;
+    }
+  }
+}
