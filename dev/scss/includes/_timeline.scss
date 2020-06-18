@@ -1,0 +1,14 @@
+#timeline{
+  .image-side{
+    width: 100%;
+    min-height: 460px;
+  }
+
+  .text-side{
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+  }
+}
