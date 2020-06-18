@@ -3,7 +3,9 @@
 */
 
 jQuery(document).ready(function($){
-  AOS.init();
+  AOS.init({
+    easing: 'ease-out'
+  });
 
   var heroSlider = new Swiper('#hero .swiper-container', {
     //autoplay: true,
@@ -17,4 +19,13 @@ jQuery(document).ready(function($){
       }
     }
   });
+
+  $('.image-title-learn-more').hover(
+    function(){
+      $(this).find('.add-border').addClass('left-border');
+    },
+    function(){
+      $(this).find('.add-border').removeClass('left-border');
+    }
+  );
 });

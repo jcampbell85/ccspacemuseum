@@ -37,13 +37,22 @@
 .image-title-learn-more{
   margin-top: 40px;
 
-  @include media-breakpoint-down(sm){
+  .add-border{
+    border-left: 3px solid #fff;
 
-    .left-border{
-      border-left: none;
-      border-top: 3px solid $color-alt;
+    &.left-border{
+      border-color: $color-alt;
+    }
+  }
+
+  @include media-breakpoint-down(sm){
+    .add-border{
       margin-top: 10px;
       text-align: center;
+      border-left: none;
+    }
+    .left-border{
+      border-left: none;
     }
   }
 }
@@ -98,6 +107,10 @@
     height: 140px;
     background-color: $color-main;
 
+    &::after{
+      background-color: transparent;
+    }
+
     h3{
       font-size: 1rem;
     }
@@ -115,6 +128,10 @@
         top: 50%;
         transform: translateY(-50%);
         text-align: center;
+      }
+
+      &::after{
+        background-color: $color-alt;
       }
     }
   }
@@ -150,6 +167,18 @@
     .reach-out-card{
       display: block;
       margin-bottom: 40px;
+    }
+  }
+}
+
+#upcoming-launch{
+  margin-top: 60px;
+  margin-bottom: 60px;
+
+  @include media-breakpoint-down(sm){
+    .left-border{
+      border-left: none;
+      margin-top: 25px;
     }
   }
 }
