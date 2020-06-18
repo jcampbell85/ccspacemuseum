@@ -1,20 +1,53 @@
 .card-deck{
+  .card-img-top{
+    border-radius: 0;
+    position: relative;
+
+    img{
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    &::after{
+      content:"";
+      position: absolute;
+      height: 100%;
+      width: 100%;
+      top: 0;
+      left: 0;
+      background-color: $color-main;
+      opacity: 0;
+      z-index: 3;
+      transition: opacity .2s ease;
+    }
+  }
+
   .card{
     flex: 1 0 30%;
     margin-top: 40px;
     border: none;
+    text-decoration: none;
+    font-weight: $font-weight-normal;
+
+    &:hover,
+    &:focus{
+      box-shadow: 3px 3px 10px $color-gray;
+      margin-top: 28px;
+
+      .card-img-top::after{
+        opacity: .3;
+      }
+    }
   }
 
-  .card-img-top{
-    border-radius: 0;
-  }
 
   .card-body{
     background-color: $color-light-gray;
 
     .card-title{
       color: $color-alt;
-      font-weight: $font-weight-bold;
+      font-weight: $font-weight-black;
       text-transform: uppercase;
     }
 
