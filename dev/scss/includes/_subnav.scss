@@ -1,0 +1,32 @@
+.subnav-nav{
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: nowrap;
+  text-align: center;
+
+  li{
+    padding-left: 15px;
+    padding-right: 15px;
+    display: flex;
+    align-items: center;
+
+    & + li{
+      border-left: 2px solid $color-alt;
+    }
+  }
+
+  a{
+    color: $color-main;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: $font-weight-medium;
+
+    &:hover,
+    &:focus,
+    &.active{
+      color: $color-alt;
+    }
+  }
+}
