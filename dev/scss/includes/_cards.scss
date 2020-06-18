@@ -1,4 +1,6 @@
 .card-deck{
+  justify-content: center;
+
   .card-img-top{
     border-radius: 0;
     position: relative;
@@ -29,6 +31,7 @@
     border: none;
     text-decoration: none;
     font-weight: $font-weight-normal;
+    max-width: 435px;
 
     &:hover,
     &:focus{
@@ -39,8 +42,51 @@
         opacity: .3;
       }
     }
+
+    &.small-card{
+      flex-direction: row;
+      width: 100%;
+      flex: 1 0 46%;
+      background-color: #e2e2e2;
+
+      .card-img-top{
+        max-width: 200px;
+        min-height: 160px;
+        /*display: flex;*/
+        align-items: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center center;
+      }
+
+      .card-body{
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 10px;
+
+        .card-title{
+          font-weight: normal;
+          color: $color-gray;
+          text-transform: none;
+        }
+      }
+
+      .right-arrow{
+        height: 30px;
+        width: 30px;
+        fill: $color-alt;
+        align-self: flex-end;
+      }
+    }
   }
 
+  @include media-breakpoint-only(xs){
+    .card{
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
 
   .card-body{
     background-color: $color-light-gray;
