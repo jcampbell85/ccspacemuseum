@@ -1,7 +1,7 @@
 #hero{
   margin-top: 0;
   margin-bottom: 0;
-  
+
   .swiper-slide,
   &.hero{
     background-repeat: no-repeat;
@@ -71,6 +71,17 @@
       &.swiper-pagination-bullet-active>span{
         opacity: 1;
       }
+    }
+  }
+
+  &.title-hero{
+    background-color: $color-main;
+    color: #fff;
+    padding-top: 60px;
+    padding-bottom: 60px;
+
+    h1{
+      margin-bottom: 0;
     }
   }
 }

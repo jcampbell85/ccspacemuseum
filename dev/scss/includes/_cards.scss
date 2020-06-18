@@ -1,0 +1,25 @@
+.card-deck{
+  .card{
+    flex: 1 0 30%;
+    margin-top: 40px;
+    border: none;
+  }
+
+  .card-img-top{
+    border-radius: 0;
+  }
+
+  .card-body{
+    background-color: $color-light-gray;
+
+    .card-title{
+      color: $color-alt;
+      font-weight: $font-weight-bold;
+      text-transform: uppercase;
+    }
+
+    p{
+      color: $color-main;
+    }
+  }
+}
