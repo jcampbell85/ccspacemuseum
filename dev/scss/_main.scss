@@ -97,22 +97,6 @@ section{
   }
 }
 
-.btn-inline{
-  background-color: $color-alt;
-  border: 1px solid #fff;
-  border-left: none;
-  padding-left: 14px;
-  padding-right: 14px;
-  color: #fff;
-  border-top-right-radius: 5px;
-  border-bottom-right-radius: 5px;
-
-  &:hover,
-  &:focus{
-    background-color: $color-main;
-  }
-}
-
 .left-border{
   border-left: 3px solid $color-alt;
 }
@@ -160,27 +144,4 @@ section{
   height: auto;
   float: left;
   margin: 25px 25px 0px 25px;
-}
-
-#newsletter-modal{
-  .modal-footer{
-    padding-top: 0;
-    padding-bottom: 0;
-    border-top: none;
-  }
-
-  button.close{
-    font-size: 4.375rem;
-    font-weight: $font-weight-normal;
-    color: $color-alt;
-  }
-}
-.newsletter-modal-form{
-  .form-control{
-    border-color: $color-main;
-  }
-
-  .btn-inline{
-    border-color: $color-main;
-  }
 }

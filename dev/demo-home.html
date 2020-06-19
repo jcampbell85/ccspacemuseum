@@ -430,7 +430,7 @@
                 </div>
                 <div class="reach-out-card__footer">
                   <a href="#" class="btn-main btn-alt">About Our Volunteers</a>
-                  <a href="#" class="btn-main">Sign Up Now</a>
+                  <button type="button" class="btn-main" data-toggle="modal" data-target="#volunteers-modal">Sign Up Now</a>
                 </div>
               </div>
             </div>
@@ -621,6 +621,43 @@
     </div>
   </modal>
 
+  <modal id="volunteers-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body">
+          <div class="volunteers-modal-form">
+            <h3>INTERESTED IN VOLUNTEERING?</h3>
+            <p>Fill out this form to sign up to volunteer at our facilities.</p>
+            <div class="form-group">
+              <label for="fname" class="sr-only">First Name</label>
+              <input type="text" id="fname" class="form-control" placeholder="First Name..." />
+            </div>
+            <div class="form-group">
+              <label for="lname" class="sr-only">Last Name</label>
+              <input type="text" id="lname" class="form-control" placeholder="Last Name..." />
+            </div>
+            <div class="form-group">
+              <label for="your-email" class="sr-only">Email Address</label>
+              <input type="email" id="your-email" class="form-control" placeholder="Email Address..." />
+            </div>
+            <div class="form-group">
+              <label for="message" class="sr-only">Why do you want to become a volunteer?</label>
+              <textarea rows="4" id="message" class="form-control" placeholder="Why do you want to become a volunteer?"></textarea>
+            </div>
+            <div class="form-group">
+              <input type="submit" class="btn-main btn-alt" value="SUBMIT" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </modal>
+
   <svg xmlns="https://www.w3.org/2000/svg" width="0" height="0" display="none">
     <symbol id="icon-facebook" viewBox="0 0 320 512">
       <path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z" />
@@ -698,6 +735,12 @@
     </symbol>
     <symbol id="icon-envelope" viewBox="0 0 53.795 40.977">
       <path d="M49.067,61H4.728A4.736,4.736,0,0,0,0,65.728v31.52a4.736,4.736,0,0,0,4.728,4.728H49.067a4.736,4.736,0,0,0,4.728-4.728V65.728A4.736,4.736,0,0,0,49.067,61Zm-.653,3.152L27,85.568,5.4,64.152ZM3.152,96.6V66.366l15.18,15.05Zm2.229,2.229,15.19-15.19,5.322,5.277a1.576,1.576,0,0,0,2.224,0l5.19-5.19L48.414,98.825ZM50.643,96.6,35.535,81.488,50.643,66.381Z" transform="translate(0 -61)" />
+    </symbol>
+    <symbol id="icon-sunglasses" viewBox="0 0 56.897 24.893">
+      <path d="M56.805,218.319a1.778,1.778,0,1,0-3.373-1.124l-.661,1.982a14.914,14.914,0,0,0-9.77-3.2h-.019c-4.192,0-7.922,1.326-10.235,3.639a8.76,8.76,0,0,0-1.105,1.349,9.783,9.783,0,0,0-6.387,0,8.755,8.755,0,0,0-1.105-1.349c-2.313-2.313-6.042-3.639-10.235-3.639H13.9a14.914,14.914,0,0,0-9.77,3.2l-.661-1.982a1.778,1.778,0,1,0-3.373,1.124l1.4,4.192a12.45,12.45,0,0,0,19.758,14.714,19.4,19.4,0,0,0,5.037-8.351,10.839,10.839,0,0,0,.274-4.6,6.228,6.228,0,0,1,3.781,0,10.835,10.835,0,0,0,.274,4.6,19.4,19.4,0,0,0,5.037,8.351,12.45,12.45,0,0,0,19.758-14.714ZM9.779,223.091a2.67,2.67,0,0,0-2.667,2.667,1.778,1.778,0,1,1-3.556,0,6.23,6.23,0,0,1,6.223-6.223,1.778,1.778,0,0,1,0,3.556Zm30.226,0a2.67,2.67,0,0,0-2.667,2.667,1.778,1.778,0,1,1-3.556,0,6.23,6.23,0,0,1,6.223-6.223,1.778,1.778,0,0,1,0,3.556Z" transform="translate(0.001 -215.972)"/>
+    </symbol>
+    <symbol id="icon-sunburst" viewBox="0 0 17.504 17.504">
+      <path d="M473.152,162.865a.649.649,0,0,0-.517-.393l-3.73-.459-.457-3.729a.646.646,0,0,0-1.037-.43l-2.962,2.314-2.96-2.314a.645.645,0,0,0-1.037.43l-.459,3.729-3.729.459a.644.644,0,0,0-.43,1.036l2.312,2.963-2.312,2.96a.645.645,0,0,0,.43,1.037l3.729.459.459,3.729a.644.644,0,0,0,1.037.428l2.96-2.312,2.962,2.312a.64.64,0,0,0,.4.137.641.641,0,0,0,.64-.565l.457-3.729,3.73-.459a.645.645,0,0,0,.43-1.037l-2.314-2.96,2.314-2.963a.643.643,0,0,0,.087-.643Z" transform="translate(-455.697 -157.718)" />
     </symbol>
   </svg>
 

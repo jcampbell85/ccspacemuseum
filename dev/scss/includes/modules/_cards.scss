@@ -32,6 +32,7 @@
     text-decoration: none;
     font-weight: $font-weight-normal;
     max-width: 435px;
+    transition: all .2s ease;
 
     &:hover,
     &:focus{
@@ -66,9 +67,26 @@
         padding: 10px;
 
         .card-title{
-          font-weight: normal;
           color: $color-gray;
           text-transform: none;
+          text-decoration: none;
+
+          h3{
+            font-weight: $font-weight-medium;
+            color: $color-gray;
+            margin-bottom: 0;
+          }
+
+          &:hover,
+          &:focus{
+            text-decoration: underline;
+          }
+
+          .subtitle{
+            font-size: 1rem;
+            display: block;
+            font-weight: $font-weight-normal;
+          }
         }
       }
 
@@ -76,8 +94,41 @@
         height: 30px;
         width: 30px;
         fill: $color-alt;
-        align-self: flex-end;
       }
+      .sunglasses{
+        height: 18px;
+        width: 40px;
+        fill: $color-alt;
+      }
+      .sunburst-icon{
+        height: 18px;
+        width: 18px;
+        fill: $color-alt;
+      }
+
+      .card-links{
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .card-link{
+        align-self: flex-end;
+        text-decoration: none;
+
+        &:hover,
+        &:focus{
+          .right-arrow{
+            fill: $color-main;
+          }
+          .sunglasses{
+            fill: $color-main;
+          }
+          .sunburst{
+            fill: $color-main;
+          }
+        }
+      }
+
     }
   }
 
