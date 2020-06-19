@@ -14,10 +14,10 @@
 /*************************************
 * bootstrap and vendor scss files
 *************************************/
-@import "includes/bootstrap";
-@import "includes/aos";
-@import "includes/swiper";
-@import "includes/fontawesome";
+@import "includes/vendors/bootstrap";
+@import "includes/vendors/aos";
+@import "includes/vendors/swiper";
+@import "includes/vendors/fontawesome";
 
 /*************************************
 * main scss file with global styles
@@ -28,15 +28,15 @@
 * scss partial files
 *************************************/
 /* modules */
-@import "includes/text-over-image";
-@import "includes/timeline";
-@import "includes/quick-links";
-@import "includes/cards";
-@import "includes/subnav";
-@import "includes/icon-links";
+@import "includes/modules/text-over-image";
+@import "includes/modules/quick-links";
+@import "includes/modules/cards";
+@import "includes/modules/icon-links";
 
 /* sections */
 @import "includes/header";
 @import "includes/hero";
+@import "includes/subnav";
+@import "includes/timeline";
 @import "includes/homepage";
 @import "includes/footer";
