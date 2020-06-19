@@ -1,6 +1,7 @@
 body{
   font-family: $font-family-main;
   color: $color-gray;
+  overflow-x: hidden;
 }
 .container-fluid{
   max-width: 1400px;
@@ -61,6 +62,7 @@ section{
   font-weight: $font-weight-normal;
   text-decoration: none;
   text-align: center;
+  margin-top: 15px;
 
   &:hover,
   &:focus{
@@ -158,4 +160,27 @@ section{
   height: auto;
   float: left;
   margin: 25px 25px 0px 25px;
+}
+
+#newsletter-modal{
+  .modal-footer{
+    padding-top: 0;
+    padding-bottom: 0;
+    border-top: none;
+  }
+
+  button.close{
+    font-size: 4.375rem;
+    font-weight: $font-weight-normal;
+    color: $color-alt;
+  }
+}
+.newsletter-modal-form{
+  .form-control{
+    border-color: $color-main;
+  }
+
+  .btn-inline{
+    border-color: $color-main;
+  }
 }

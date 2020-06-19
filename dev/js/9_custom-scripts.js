@@ -28,4 +28,8 @@ jQuery(document).ready(function($){
       $(this).find('.add-border').removeClass('left-border');
     }
   );
+
+  $('#btn-search').on('click', function(){
+    $('#search-bar').toggleClass('show-search-bar');
+  });
 });
