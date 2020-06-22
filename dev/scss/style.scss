@@ -1,5 +1,5 @@
 /*!
-  Theme Name: The theme name
+  Theme Name: Air Force Space & Missile Museum
   Theme Author: Childress Agency
   Theme Author URI: https://childressagency.com
   Version: 1.0
@@ -28,6 +28,7 @@
 * scss partial files
 *************************************/
 /* modules */
+@import "includes/modules/buttons";
 @import "includes/modules/text-over-image";
 @import "includes/modules/quick-links";
 @import "includes/modules/cards";

@@ -13,7 +13,8 @@ gulp.task('sass', function(){
     autoprefixer,
     cssnano
   ]
-  return gulp.src('dev/scss/**/*.scss')
+  //return gulp.src('dev/scss/**/*.scss')
+  return gulp.src(['dev/scss/style.scss', 'dev/scss/editor.scss'])
     .pipe(sourcemaps.init())
     .pipe(sass())
     .pipe(postcss(processors))
