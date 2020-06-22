@@ -50,30 +50,6 @@
     }
   }
 
-  .swiper-pagination{
-    .swiper-pagination-bullet{
-      height: 22px;
-      width: 22px;
-      background-color: transparent;
-      opacity: 1;
-      border: 1px solid #fff;
-
-      &>span{
-        height: 12px;
-        width: 12px;
-        display: block;
-        background-color: #fff;
-        border-radius: 50%;
-        margin: 4px;
-        opacity: 0;
-      }
-
-      &.swiper-pagination-bullet-active>span{
-        opacity: 1;
-      }
-    }
-  }
-
   &.title-hero{
     background-color: $color-main;
     color: #fff;
