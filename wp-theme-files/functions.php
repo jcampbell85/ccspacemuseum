@@ -83,6 +83,14 @@ function afspacemuseum_styles(){
   wp_enqueue_style('afspacemuseum-css');
 }
 
+add_action('enqueue_block_editor_assets', 'afspacemuseum_admin_styles');
+function afspacemuseum_admin_styles(){
+  wp_enqueue_style(
+    'editor-style',
+    get_stylesheet_directory_uri() . '/editor.css'
+  );
+}
+
 add_action('after_setup_theme', 'afspacemuseum_setup');
 function afspacemuseum_setup(){
   add_theme_support('post-thumbnails');
@@ -113,8 +121,10 @@ function afspacemuseum_setup(){
 }
 
 require_once dirname(__FILE__) . '/includes/class-wp-bootstrap-navwalker.php';
-
 require_once dirname(__FILE__) . '/includes/header-fallback-menu.php';
+require_once dirname(__FILE__) . '/includes/afspacemuseum-post-types.php';
+
+add_action('init', 'afspacemuseum_create_post_types');
 
 add_filter('block_categories', 'afspacemuseum_custom_block_category', 10, 2);
 function afspacemuseum_custom_block_categories($categories, $post){
@@ -133,6 +143,14 @@ function afspacemuseum_custom_block_categories($categories, $post){
 add_action('acf/init', 'afspacemuseum_register_blocks');
 function afspacemuseum_register_block(){
   if(function_exists('acf_register_block_type')){
-
+    acf_register_block_type(array(
+      'name' => 'prestyled_button',
+      'title' => esc_html__('Pre-Styled Button', 'afspacemuseum'),
+      'description' => esc_html__('Add a pre-styled button.', 'afspacemuseum'),
+      'category' => 'custom-blocks',
+      'mode' => 'auto',
+      'align' => 'full',
+      'render_template' => get_stylesheet_directory() . '/partials/blocks/prestyled_button.php'
+    ));
   }
 }
