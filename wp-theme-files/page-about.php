@@ -14,8 +14,8 @@
   </div>
 
 <?php if(have_rows('timeline')): ?>
-  <section id="timeline">
-    <div class="container-fluid">
+  <div class="container-fluid">
+    <section id="timeline">
       <?php $t = 1; while(have_rows('timeline')): the_row(); ?>
 
         <div class="row no-gutters">
@@ -31,8 +31,8 @@
         </div>
 
       <?php $t++; endwhile; ?>
-    </div>
-  </section>
+    </section>
+  </div>
 <?php endif; ?>
 </main>
 <?php get_footer();
