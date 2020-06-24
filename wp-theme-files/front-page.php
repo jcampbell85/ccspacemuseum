@@ -9,188 +9,161 @@
         </article>
       <?php endif; ?>
 
-        <div class="text-over-image-cards">
-          <a href="#" class="text-over-image">
-            <div class="bg-img" style="background-image:url(../wp-theme-files/images/Museum-Facilities-image.jpg);"></div>
-            <div class="caption">
-              <h3>MUSEUM FACILITIES</h3>
-              <p>History Center, Launch Complex 26, Rocket Garden, & Exhibit Hall</p>
-            </div>
-          </a>
-          <a href="#" class="text-over-image">
-            <div class="bg-img" style="background-image:url(../wp-theme-files/images/Agena_B_1995_0047.jpg);"></div>
-            <div class="caption">
-              <h3>MISSILES & ROCKETS</h3>
-              <p>Delta Rocket Program, Navaho Aircraft, Thor Missile & Transporter</p>
-            </div>
-          </a>
-          <a href="#" class="text-over-image">
-            <div class="bg-img" style="background-image:url(../wp-theme-files/images/Missile-Components-image.jpg);"></div>
-            <div class="caption">
-              <h3>MISSILE COMPONENTS</h3>
-              <p>Atlas Booster Engine, Gemini Spacecraft Thruster, V2 Rocket Engine</p>
-            </div>
-          </a>
-          <a href="#" class="text-over-image">
-            <div class="bg-img" style="background-image:url(../wp-theme-files/images/Payload-Reentry-Vehicles.jpg);"></div>
-            <div class="caption">
-              <h3>PAYLOAD & REENTRY VEHICLES</h3>
-              <p>ASSET Vehicle, Explored 1 Satellite, Gemini Capsule</p>
-            </div>
-          </a>
-          <a href="#" class="text-over-image">
-            <div class="bg-img" style="background-image:url(../wp-theme-files/images/Support-Hardware-image.jpg);"></div>
-            <div class="caption">
-              <h3>SUPPORT HARDWARE</h3>
-              <p>Burroughs AOD I Guidance Computer, Telemetry Antenna</p>
-            </div>
-          </a>
-          <a href="#" class="text-over-image">
-            <div class="bg-img" style="background-image:url(../wp-theme-files/images/History-Markers-Displays-image.jpg);"></div>
-            <div class="caption">
-              <h3>HISTORY MARKERS & DISPLAYS</h3>
-              <p>Exhibit Restorations, Lighthouse Exhibit, Women in Space</p>
-            </div>
-          </a>
-        </div>
+      <?php get_template_part('partials/loop', 'exhibits'); ?>
 
-        <div class="row" data-aos="fade-in">
-          <div class="col-lg-6">
-            <h2>PLAN YOUR VISIT</h2>
-            <p>Cape Canaveral is a working military facility, which means visiting the Museum at Launch Complex 26 is permitted by certified tours only.</p>
-            <p>However, our <a href="#">Sands Space History Center</a> is located just outside the gate and is open to the public free of charge!</p>
+      <?php
+        $plan_your_visit_content = get_field('plan_your_visit_content');
+        if($plan_your_visit_content): ?>
+          <div class="row" data-aos="fade-in">
+            <div class="col-lg-6">
+              <?php echo apply_filters('the_content', $plan_your_visit_content); ?>
 
-            <a href="#" class="address-with-marker">
-              <span class="number-marker">
-                <svg class="address-marker">
-                  <use xlink:href="#icon-map-marker" />
-                </svg>
-              </span>
-              <address>
-                Air Force Space and Missile Museum<br />
-                191 Museum Circle<br />
-                Patrick AFB, FL 32925-2535
-              </address>
-            </a>
-            <a href="#" class="address-with-marker">
-              <span class="number-marker">
-                <svg class="address-marker">
-                  <use xlink:href="#icon-map-marker" />
-                </svg>
-              </span>
-              <address>
-                Sands Space History Center<br />
-                100 Space Port Way<br />
-                Building 90328<br />
-                Cape Canaveral, FL 32920
-              </address>
-            </a>
-          </div>
-          <div class="col-lg-6">
-            <div class="row image-title-learn-more">
-              <div class="col-md-6">
-                <img src="../wp-theme-files/images/IMG_0408.jpg" class="img-fluid d-block mx-auto" alt="" />
-              </div>
-              <div class="col-md-6 add-border">
-                <h3>SCHEDULE A MUSEUM TOUR</h3>
-                <a href="#" class="btn-main btn-alt">Learn More</a>
-              </div>
+              <?php if(have_rows('visit_addresses')): while(have_rows('visit_addresses')): the_row(); ?>
+                <?php $address_link = get_sub_field('address_link'); ?>
+                <a href="<?php echo esc_url($address_link['url']); ?>" class="address-with-marker">
+                  <span class="number-marker">
+                    <svg class="address-marker">
+                      <use xlink:href="#icon-map-marker" />
+                    </svg>
+                  </span>
+                  <address>
+                    <?php the_sub_field('address'); ?>
+                  </address>
+                </a>
+              <?php endwhile; endif; ?>
             </div>
-
-            <div class="row image-title-learn-more">
-              <div class="col-md-6">
-                <img src="../wp-theme-files/images/IMG_0691.jpg" class="img-fluid d-block mx-auto" alt="" />
-              </div>
-              <div class="col-md-6 add-border">
-                <h3>VISIT OUR HISTORY CENTER</h3>
-                <a href="#" class="btn-main btn-alt">Learn More</a>
-              </div>
+            <div class="col-lg-6">
+              <?php if(have_rows('visit_links')): while(have_rows('visit_links')): the_row(); ?>
+                <div class="row image-title-learn-more">
+                  <div class="col-md-6">
+                    <?php $visit_link_image = get_sub_field('visit_link_image'); ?>
+                    <img src="<?php echo esc_url($visit_link_image['url']); ?>" class="img-fluid d-block mx-auto" alt="<?php echo esc_attr($visit_link_image['alt']); ?>" />
+                  </div>
+                  <div class="col-md-6 add-border">
+                    <h3><?php the_sub_field('visit_link_title'); ?></h3>
+                    <?php $visit_link = get_sub_field('visit_link'); ?>
+                    <a href="<?php echo esc_url($visit_link['url']); ?>" class="btn-main btn-alt"><?php echo esc_html($visit_link['title']); ?></a>
+                  </div>
+                </div>
+              <?php endwhile; endif; ?>
             </div>
           </div>
-        </div>
+      <?php endif; ?>
 
-        <section id="upcoming-launch" data-aos="fade-in">
-          <div class="row">
-            <div class="col-md-6" data-aos="fade-left" data-aos-delay="300">
-              <img src="../wp-theme-files/images/sunset-launch.jpg" class="img-fluid d-block mx-auto" alt="" />
+      <?php
+        $upcoming_launches = get_field('upcoming_launches');
+        if($upcoming_launches): ?>
+          <section id="upcoming-launch" data-aos="fade-in">
+            <div class="row">
+              <div class="col-md-6" data-aos="fade-left" data-aos-delay="300">
+                <?php $upcoming_launch_image = get_field('upcoming_launch_image'); ?>
+                <img src="<?php echo esc_url($upcoming_launch_image['url']); ?>" class="img-fluid d-block mx-auto" alt="<?php echo esc_attr($upcoming_launch_image['alt']); ?>" />
+              </div>
+              <div class="col-md-6 left-border" data-aos="fade-right" data-aos-delay="600">
+                <?php echo apply_filters('the_content', $upcoming_launches); ?>
+                <?php 
+                  $upcoming_launches_link = get_field('upcoming_launches_link');
+                  if($upcoming_launches_link): ?>
+                    <a href="<?php echo esc_url($upcoming_launches_link['url']); ?>" class="btn-main btn-alt"><?php echo esc_html($upcoming_launches_link['title']); ?></a>
+                  <?php endif; ?>
+              </div>
             </div>
-            <div class="col-md-6 left-border" data-aos="fade-right" data-aos-delay="600">
-              <h2>LEARN ABOUT AN UPCOMING LAUNCH</h2>
-              <p>Lorem ipsum dolor sit amet, sumo homero euripidis ius ad, sea ad prompta disputationi, ei quo mentitum reprehendunt. Errem soleat sea cu, voluptaria expetendis philosophia ea sed, pro at molestie contentiones. Tota solum cotidieque ne mei, ex nam discere verterem. Ei ius case alienum mediocrem. Eu clita audiam vis. Erant invidunt ex sea, ut elitr aeterno suscipiantur eam.</p>
-              <a href="#" class="btn-main btn-alt">Learn More</a>
-            </div>
-          </div>
-        </section>
+          </section>
+        <?php endif; ?>
 
         <section id="archive-galleries">
           <div class="row">
             <div class="col-lg-6">
-              <a href="#" id="gallery-1" class="archive-gallery text-over-image">
-                <div class="bg-img" style="background-image:url(../wp-theme-files/images/First-American-In-Space-Image.jpg);"></div>
-                <div class="caption">
-                  <h3>
-                    First Americans in Space 
-                    <svg class="arrow-icon">
-                      <use xlink:href="#icon-arrow-right" />
-                    </svg>
-                  </h3>
-                </div>
-              </a>
+              <?php 
+                $featured_item_1_link = get_field('featured_item_1_link');
+                $featured_item_1_image = get_field('featured_item_1_image');
+                if($featured_item_1_link && $featured_item_1_image): ?>
+                  <a href="<?php echo esc_url($featured_item_1_link['url']); ?>" id="gallery-1" class="archive-gallery text-over-image">
+                    <div class="bg-img" style="background-image:url(<?php echo esc_url($featured_item_1_image['url']); ?>);"></div>
+                    <div class="caption">
+                      <h3>
+                        <?php the_field('featured_item_1_caption') ; ?>
+                        <svg class="arrow-icon">
+                          <use xlink:href="#icon-arrow-right" />
+                        </svg>
+                      </h3>
+                    </div>
+                  </a>
+                <?php endif; ?>
             </div>
             <div class="col-lg-6">
               <div class="row">
                 <div class="col-md-8">
-                  <a href="#" id="gallery-2" class="archive-gallery text-over-image">
-                    <div class="bg-img" style="background-image:url(../wp-theme-files/images/Navaho_X-10_0003.jpg);"></div>
-                    <div class="caption">
-                      <h3>
-                        Navaho Missile Launches
-                        <svg class="arrow-icon">
-                          <use xlink:href="#icon-arrow-right" />
-                        </svg>
-                      </h3>
-                    </div>
-                  </a>
+                  <?php 
+                    $featured_item_2_link = get_field('featured_item_2_link');
+                    $featured_item_2_image = get_field('featured_item_2_image');
+                    if($featured_item_2_link && $featured_item_2_image): ?>
+                      <a href="<?php echo esc_url($featured_item_2_link['url']); ?>" id="gallery-2" class="archive-gallery text-over-image">
+                        <div class="bg-img" style="background-image:url(<?php echo esc_url($featured_item_2_image['url']); ?>);"></div>
+                        <div class="caption">
+                          <h3>
+                            <?php the_field('featured_item_2_caption'); ?>
+                            <svg class="arrow-icon">
+                              <use xlink:href="#icon-arrow-right" />
+                            </svg>
+                          </h3>
+                        </div>
+                      </a>
+                    <?php endif; ?>
                 </div>
                 <div class="col-md-4">
-                  <a href="#" id="gallery-3" class="archive-gallery text-over-image">
-                    <div class="bg-img" style="background-image:url(../wp-theme-files/images/Delta_II_890214_0002.jpg);"></div>
-                    <div class="caption">
-                      <h3>
-                        Delta Rocket Program
-                        <svg class="arrow-icon">
-                          <use xlink:href="#icon-arrow-right" />
-                        </svg>
-                      </h3>
-                    </div>
-                  </a>
+                  <?php
+                    $featured_item_3_link = get_field('featured_item_3_link');
+                    $featured_item_3_image = get_field('featured_item_3_image');
+                    if($featured_item_3_link && $featured_item_3_image): ?>
+                      <a href="<?php echo esc_url($featured_item_3_link['url']); ?>" id="gallery-3" class="archive-gallery text-over-image">
+                        <div class="bg-img" style="background-image:url(<?php echo esc_url($featured_item_3_image['url']); ?>);"></div>
+                        <div class="caption">
+                          <h3>
+                            <?php the_field('featured_item_3_caption'); ?>
+                            <svg class="arrow-icon">
+                              <use xlink:href="#icon-arrow-right" />
+                            </svg>
+                          </h3>
+                        </div>
+                      </a>
+                    <?php endif; ?>
                 </div>
               </div>
               <div class="row">
                 <div class="col-md-8">
-                  <a href="#" id="gallery-4" class="archive-gallery text-over-image">
-                    <div class="bg-img" style="background-image:url(../wp-theme-files/images/Launch-Complex-26-Image.jpg);"></div>
-                    <div class="caption">
-                      <h3>
-                        Launch Complex 26
-                        <svg class="arrow-icon">
-                          <use xlink:href="#icon-arrow-right" />
-                        </svg>
-                      </h3>
-                    </div>
-                  </a>
+                  <?php
+                    $featured_item_4_link = get_field('featured_item_4_link');
+                    $featured_item_4_image = get_field('featured_item_4_image');
+                    if($featured_item_4_link && $featured_item_4_image): ?>
+                      <a href="<?php echo esc_url($featured_item_4_link['url']); ?>" id="gallery-4" class="archive-gallery text-over-image">
+                        <div class="bg-img" style="background-image:url(<?php echo esc_url($featured_item_4_image['url']); ?>);"></div>
+                        <div class="caption">
+                          <h3>
+                            <?php the_field('featured_item_4_caption'); ?>
+                            <svg class="arrow-icon">
+                              <use xlink:href="#icon-arrow-right" />
+                            </svg>
+                          </h3>
+                        </div>
+                      </a>
+                    <?php endif; ?>
                 </div>
                 <div class="col-md-4">
-                  <a href="#" id="gallery-5" class="archive-gallery text-over-image">
-                    <div class="caption">
-                      <h3>
-                        <svg class="search-icon">
-                          <use xlink:href="#icon-search" />
-                        </svg>
-                        EXPLORE OUR FULL ARCHIVE
-                      </h3>
-                    </div>
-                  </a>
+                  <?php
+                    $featured_item_5_link = get_field('featured_item_5_link');
+                    if($featured_item_5_link): ?>
+                      <a href="<?php echo esc_url($featured_item_5_link); ?>" id="gallery-5" class="archive-gallery text-over-image">
+                        <div class="caption">
+                          <h3>
+                            <svg class="search-icon">
+                              <use xlink:href="#icon-search" />
+                            </svg>
+                            <?php the_field('featured_item_5_caption'); ?>
+                          </h3>
+                        </div>
+                      </a>
+                    <?php endif; ?>
                 </div>
               </div>
             </div>  
@@ -201,60 +174,99 @@
           <div class="row">
             <div class="col-md-4" data-aos="fade-in">
               <div class="reach-out-card">
-                <div class="reach-out-card__body">
-                  <h3>SUPPORT THE MUSEUM</h3>
-                  <p>Your donation support the ongoing programs, refurbishment of displays, and general support for maintaining The History of Cape Canaveral AFS and The United States Space Program.</p>
-                </div>
-                <div class="reach-out-card__footer">
-                  <a href="#" class="btn-main btn-alt">Donate Today</a>
-                  <a href="#" class="btn-main">Honor a Loved One</a>
-                </div>
+                <?php
+                  $bottom_block_1_content = get_field('bottom_block_1_content');
+                  if($bottom_block_1_content){
+                    echo '<div class="reach-out-card__body">';
+                      echo apply_filters('the_content', $bottom_block_1_content);
+                    echo '</div>';
+
+                    $bottom_block_1_link_1 = get_field('bottom_block_1_link_1');
+                    $bottom_block_1_link_2 = get_field('bottom_block_1_link_2');
+                    if($bottom_block_1_link_1 || $bottom_block_1_link_2){
+                      echo '<div class="reach-out-card__footer">';
+                        if($bottom_block_1_link_1){
+                          $bottom_block_1_link_1_btn_class = afspacemuseum_get_button_class(get_field('bottom_block_1_link_1_button_style'));
+                          echo '<a href="' . esc_url($bottom_block_1_link_1['url']) . '" class="' . $bottom_block_1_link_1_btn_class . '">' . esc_html($bottom_block_1_link_1['title']) . '</a>';
+                        }
+                        if($bottom_block_1_link_2){
+                          $bottom_block_1_link_2_btn_class = afspacemuseum_get_button_class(get_field('bottom_block_1_link_2_button_style'));
+                          echo '<a href="' . esc_url($bottom_block_1_link_2['url']) . '" class="' . $bottom_block_1_link_2_btn_class . '">' . esc_html($bottom_block_1_link_2['title']) . '</a>';
+                        }
+                      echo '</div>';
+                    }
+                  }
+                ?>
               </div>
             </div>
             <div class="col-md-4 left-border" data-aos="fade-in" data-aos-delay="300">
               <div class="reach-out-card">
-                <div class="reach-out-card__body">
-                  <h3>BECOME A VOLUNTEER</h3>
-                  <p>Volunteer tour guides add unique insight to the museum visit. Many guides are retired military personnel, past and present space program employees, or amateur space historians, all eager to share their colorful personal experiences.</p>
-                </div>
+                <?php
+                  $bottom_block_2_content = get_field('bottom_block_2_content');
+                  if($bottom_block_2_content){
+                    echo '<div class="reach-out-card__body">';
+                      echo apply_filters('the_content', $bottom_block_2_content);
+                    echo '</div>';
+                  }
+                ?>
+
                 <div class="reach-out-card__footer">
-                  <a href="#" class="btn-main btn-alt">About Our Volunteers</a>
-                  <button type="button" class="btn-main" data-toggle="modal" data-target="#volunteers-modal">Sign Up Now</a>
+                  <a href="<?php echo esc_url(home_url('volunteer')); ?>" cla="btn-main btn-alt"><?php echo esc_html__('About Our Volunteers', 'afspacemuseum'); ?></a>
+                  <button type="button" class="btn-main" data-toggle="modal" data-target="#volunteers-modal"><?php echo esc_html__('Sign Up Now', 'afspacemuseum'); ?></button>
                 </div>
               </div>
             </div>
             <div class="col-md-4 left-border" data-aos="fade-in" data-aos-delay="600">
               <div class="reach-out-card">
-                <div class="reach-out-card__body">
-                  <H3>CONNECT WITH US</H3>
-                  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit donec consectetur semper nunc in molestie. Sed velit lectus, porttitor eu convallis sit amet, semper eget mauris. Integer in pulvinar mauris. Donec facilisis placerat magna sed cursus. </p>
-                </div>
+                <?php
+                  $bottom_block_3_content = get_field('bottom_block_3_content');
+                  if($bottom_block_3_content){
+                    echo '<div class="reach-out-card__body">';
+                      echo apply_filters('the_content', $bottom_block_3_content);
+                    echo '</div>';
+                  }
+                ?>
+                
                 <div class="reach-out-card__footer">
-                  <button type="button" class="btn-main btn-alt" data-toggle="modal" data-target="#newsletter-modal">Subscribe to Newsletter</button>
+                  <button type="button" class="btn-main btn-alt" data-toggle="modal" data-target="#newsletter-modal"><?php echo esc_html__('Subscribe to Newsletter', 'afspacemuseum'); ?></button>
                   <p class="social">
-                    Follow Us on Social: 
-                    <a href="#" id="facebook" aria-label="Facebook" target="_blank">
-                      <svg class="social-icon">
-                        <use xlink:href="#icon-facebook" />
-                      </svg>
-                    </a>
-                    <a href="#" id="twitter" aria-label="Twitter" target="_blank">
-                      <svg class="social-icon">
-                        <use xlink:href="#icon-twitter" />
-                      </svg>
-                    </a>
-                    <a href="#" id="instagram" aria-label="Instagram" target="_blank">
-                      <svg class="social-icon">
-                        <use xlink:href="#icon-instagram" />
-                      </svg>
-                    </a>
-                    <a href="#" id="youtube" aria-label="YouTube" target="_blank">
-                      <svg class="social-icon">
-                        <use xlink:href="#icon-youtube" />
-                      </svg>
-                    </a>
+                    <?php echo esc_html__('Follow Us on Social:', 'afspacemuseum'); ?>&nbsp;
+                    <?php
+                      $facebook = get_field('facebook', 'option');
+                      $twitter = get_field('twitter', 'option');
+                      $instagram = get_field('instagram', 'option');
+                      $youtube = get_field('youtube', 'option');
+                      $hashtag = get_field('hashtag', 'option');
+                    ?>
+                    <?php if($facebook): ?>
+                      <a href="<?php echo esc_url($facebook); ?>" id="facebook" aria-label="Facebook" target="_blank">
+                        <svg class="social-icon">
+                          <use xlink:href="#icon-facebook" />
+                        </svg>
+                      </a>
+                    <?php endif; if($twitter): ?>
+                      <a href="<?php echo esc_url($twitter); ?>" id="twitter" aria-label="Twitter" target="_blank">
+                        <svg class="social-icon">
+                          <use xlink:href="#icon-twitter" />
+                        </svg>
+                      </a>
+                    <?php endif; if($instagram): ?>
+                      <a href="<?php echo esc_url($instagram); ?>" id="instagram" aria-label="Instagram" target="_blank">
+                        <svg class="social-icon">
+                          <use xlink:href="#icon-instagram" />
+                        </svg>
+                      </a>
+                    <?php endif; if($youtube): ?>
+                      <a href="<?php echo esc_url($youtube); ?>" id="youtube" aria-label="YouTube" target="_blank">
+                        <svg class="social-icon">
+                          <use xlink:href="#icon-youtube" />
+                        </svg>
+                      </a>
+                    <?php endif; ?>
                   </p>
-                  <p class="hashtag">#USAFSpaceandMissileMuseum</p>
+                  <?php if($hashtag): ?>
+                    <p class="hashtag"><?php echo esc_html($hashtag); ?></p>
+                  <?php endif; ?>
                 </div>
               </div>
             </div>
