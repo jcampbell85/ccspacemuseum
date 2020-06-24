@@ -1,6 +1,6 @@
 <?php if(have_rows('quick_links', 'option')) : ?>
-  <section id="quick-links">
-    <div class="container">
+  <div class="container">
+    <section id="quick-links">
       <div class="quick-links">
         <?php while(have_rows('quick_links', 'option')): the_row(); ?>
 
@@ -20,6 +20,6 @@
 
         <?php endwhile; ?>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 <?php endif; ?>
