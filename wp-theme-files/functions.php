@@ -154,3 +154,21 @@ function afspacemuseum_register_block(){
     ));
   }
 }
+
+function afspacemuseum_get_button_class($button_style){
+  $button_class = 'btn-main';
+
+  switch($button_style){
+    case 'clear_background':
+      $button_class .= ' btn-transparent';
+    break;
+
+    case 'red_background':
+      $button_class .= ' btn-alt';
+    break;
+
+    default:
+  }
+
+  return $button_class;
+}
