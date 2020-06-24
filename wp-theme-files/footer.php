@@ -1,3 +1,9 @@
+ <?php 
+  if(get_field('show_quick_links')){
+    get_template_part('partials', 'quick_links');
+  }
+?>
+
   <footer id="footer">
     <div class="container-fluid">
       <div class="row">
