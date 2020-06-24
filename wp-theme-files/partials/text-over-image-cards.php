@@ -4,7 +4,7 @@
     <h3><?php echo esc_html($card_title); ?></h3>
     <?php 
       if($card_description){
-        echo '<p>' . wp_kses_post($card_description) . '</p>';
+        echo wp_kses_post($card_description);
       }
     ?>
   </div>
