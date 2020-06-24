@@ -152,6 +152,16 @@ function afspacemuseum_register_block(){
       'align' => 'full',
       'render_template' => get_stylesheet_directory() . '/partials/blocks/prestyled_button.php'
     ));
+
+    acf_register_block_type(array(
+      'name' => 'header_banner',
+      'title' => esc_html__('Header Banner', 'afspacemuseum'),
+      'description' => esc_html__('Add a full width banner with header text.', 'afspacemuseum'),
+      'category' => 'custom-blocks',
+      'mode' => 'auto',
+      'align' => 'full',
+      'render_template' => get_stylesheet_directory() . '/partials/blocks/header-banner.php'
+    ));
   }
 }
 
