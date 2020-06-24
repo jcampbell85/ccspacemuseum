@@ -10,6 +10,28 @@
       <?php endif; ?>
 
       <?php get_template_part('partials/loop', 'exhibits'); ?>
+      <?php
+        $exhibits = get_terms(array(
+          'taxonomy' => 'exhibits',
+          'orderby' => 'menu_order',
+          'hide_empty' => false,
+          'child_of' => false
+        ));
+
+        if(!empty($exhibits) && !is_wp_error($exhibits)): ?>
+          <div class="text-over-image-cards">
+            <?php 
+              foreach($exhibits as $exhibit){
+                $card_title = $exhibit->name;
+                $card_description = $exhibit->description;
+                $card_link = get_term_link($exhibit);
+                $card_image = get_field('exhibit_image', $exhibit);
+
+                include(locate_template('partials/text-over-image-cards.php', false, false));
+              }
+            ?>
+          </div>
+        <?php endif; ?>
 
       <?php
         $plan_your_visit_content = get_field('plan_your_visit_content');
