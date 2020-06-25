@@ -38,5 +38,7 @@
       </section>
     </div>
   <?php endif; ?>
+
+  <?php get_template_part('partials', 'bottom_links'); ?>
 </main>
 <?php get_footer();
