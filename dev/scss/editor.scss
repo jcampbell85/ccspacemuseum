@@ -7,5 +7,16 @@
 }
 
 @import "variables";
+
+/* Bootstrap components */
+ @import "../../node_modules/bootstrap/scss/functions";
+ @import "../../node_modules/bootstrap/scss/variables";
+ @import "../../node_modules/bootstrap/scss/mixins";
+ @import "../../node_modules/bootstrap/scss/card";
+ @import "../../node_modules/bootstrap/scss/images";
+
+/* modules */
 @import "includes/modules/buttons";
 @import "includes/modules/header-banner";
+@import "includes/modules/cards";
+@import "includes/modules/icon-links";

@@ -162,6 +162,26 @@ function afspacemuseum_register_block(){
       'align' => 'full',
       'render_template' => get_stylesheet_directory() . '/partials/blocks/header-banner.php'
     ));
+
+    acf_register_block_type(array(
+      'name' => 'cards-block',
+      'title' => esc_html__('Cards Block', 'afspacemuseum'),
+      'description' => esc_html__('Add a block of cards.', 'afspacemuseum'),
+      'category' => 'custom-blocks',
+      'mode' => 'auto',
+      'align' => 'full',
+      'render_template' => get_stylesheet_directory() . '/partials/blocks/cards-block.php'
+    ));
+
+    acf_register_block_type(array(
+      'name' => 'icon-links',
+      'title' => esc_html__('Icon Links', 'afspacemuseum'),
+      'description' => esc_html__('Add a section of Icon Links', 'afspacemuseum'),
+      'category' => 'custom-blocks',
+      'mode' => 'auto',
+      'align' => 'full',
+      'render_template' => get_stylesheet_directory() . '/partials/blocks/icon-links.php'
+    ));
   }
 }
 
