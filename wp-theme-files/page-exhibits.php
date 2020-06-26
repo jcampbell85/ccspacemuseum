@@ -35,6 +35,9 @@
                   $card_image = get_field('default_exhibit_image', 'option');
                 }
 
+                $card_image_url = $card_image['url'];
+                $card_image_alt = $card_image['alt'];
+
                 include(locate_template('partials/cards.php'));
               }
             ?>

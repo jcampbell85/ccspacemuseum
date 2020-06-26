@@ -29,9 +29,13 @@
 
               <?php
                 $card_title = get_the_title();
-                $card_image = get_the_post_thumbnail_url();
-                if(!$card_image){
+                $card_image_url = get_the_post_thumbnail_url();
+                $card_image_alt = get_post_meta(get_post_thumbnail_id(), '_wp_attachment_image_alt', true);
+
+                if(!$card_image_url){
                   $card_image = get_field('default_gallery_image', 'option');
+                  $card_image_url = $card_image['url'];
+                  $card_image_alt = $card_image['alt'];
                 }
                 $card_link = get_permalink();
 
