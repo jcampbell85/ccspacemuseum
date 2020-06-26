@@ -238,5 +238,5 @@ function afspacemuseum_create_post_types(){
       'thumbnail'
     )
   );
-  register_post_type('locations', $missileer_args);
+  register_post_type('missileers', $missileer_args);
 }
