@@ -49,4 +49,34 @@ jQuery(document).ready(function($){
     var galleryName = $(this).attr('id');
     var gallery = new Swiper('#' + galleryName + ' .swiper-container', swiperSettings);
   });
+
+  $('#year-selector .dropdown-item').on('click', function(event){
+    event.preventDefault();
+    var $spinner = $('#select-year .spinner-border');
+    $spinner.toggleClass('d-none');
+
+    var missileerYear = $(this).data('missileer_year');
+
+    var data = {
+      'action': 'missileer_get_issues',
+      'missileer_year': missileerYear,
+      'nonce': afspacemuseum_settings.ajax_nonce
+    }
+
+    $.post(afspacemuseum_settings.afspacemuseum_ajaxurl, data, function(response){
+      if(response != 0){
+        $('#missileer-issues > *').fadeOut(function(){
+          $('#missileer-issues').html(response).fadeIn(function(){
+            $spinner.toggleClass('d-none');
+          });
+        });
+      }
+      else{
+        $('#missileer-issues > *').fadeOut(function(){
+          $('#missileer-issues').html(afspacemuseum_settings.error).fadeIn();
+          $spinner.toggleClass('d-none');
+        });
+      }
+    });
+  });
 });

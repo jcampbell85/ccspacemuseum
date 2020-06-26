@@ -46,6 +46,12 @@ function afspacemuseum_scripts(){
   wp_enqueue_script('bootstrap-popper');
   wp_enqueue_script('bootstrap-scripts');
   wp_enqueue_script('afspacemuseum-scripts');
+
+  wp_localize_script('afspacemuseum-scripts', 'afspacemuseum_settings', array(
+    'afspacemuseum_ajaxurl' => admin_url('admin-ajax.php'),
+    'error' => esc_html__('Sorry, something went wrong. Please try again.', 'afspacemuseum'),
+    'ajax_nonce' => wp_create_nonce('afspacemuseum_ajax_nonce')
+  ));
 }
 
 add_filter('script_loader_tag', 'afspacemuseum_add_script_meta', 10, 2);
@@ -201,4 +207,50 @@ function afspacemuseum_get_button_class($button_style){
   }
 
   return $button_class;
+}
+
+add_action('wp_ajax_missileer_get_issues', 'missileer_get_issues');
+add_action('wp_ajax_nopriv_missileer_get_issues', 'missileer_get_issues');
+
+function missileer_get_issues(){
+  check_ajax_referer('afspacemuseum_ajax_nonce', 'nonce');
+
+  if(isset($_POST['missileer_year'])){
+    $year = $_POST['missileer_year'];
+
+    $missileer_issues = new WP_Query(array(
+      'post_type' => 'missileers',
+      'name' => $year,
+    ));
+
+    if($missileer_issues->have_posts()){
+      while($missileer_issues->have_posts()){
+        $missileer_issues->the_post();
+
+        $card_image_url = get_the_post_thumbnail_url();
+        $card_image_alt = get_post_meta(get_post_thumbnail_id(), '_wp_attachment_image_alt', true);
+        if(!$card_image_url){
+          $card_image = get_field('default_missileer_image', 'option');
+          $card_image_url = $card_image['url'];
+          $card_image_alt = $card_image['alt'];
+        }
+
+        if(have_rows('missileer_issues')){
+          while(have_rows('missileer_issues')){
+            the_row();
+            $card_file = get_field('missileer_issue');
+            $card_link = $card_file['url'];
+            $card_title = $card_file['title'];
+
+            include(locate_template('partials/cards.php'));
+          }
+        }
+      }
+    }
+    else{
+      get_template_part('partials', 'no-content');
+    }
+  }
+
+  wp_die();
 }
