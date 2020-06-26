@@ -223,6 +223,12 @@ function afspacemuseum_acf_options_page(){
       'menu_title' => esc_html__('Contact Info', 'afspacemuseum'),
       'parent_slug' => 'theme-settings'
     ));
+
+    acf_add_options_sub_page(array(
+      'page_title' => esc_html__('Default Images', 'afspacemuseum'),
+      'menu_title' => esc_html__('Default Images', 'afspacemuseum'),
+      'parent_slug' => 'theme-settings'
+    ));
   }
 }
 
