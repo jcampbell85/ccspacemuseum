@@ -188,6 +188,41 @@ function afspacemuseum_register_blocks(){
       'align' => 'full',
       'render_template' => get_stylesheet_directory() . '/partials/blocks/icon-links.php'
     ));
+
+    acf_register_block_type(array(
+      'name' => 'text-over-image-cards',
+      'title' => esc_html__('Text Over Image Cards', 'afspacemuseum'),
+      'description' => esc_html__('Add a section of Text Over Image Cards', 'afspacemuseum'),
+      'category' => 'custom-blocks',
+      'mode' => 'auto',
+      'align' => 'full',
+      'render_template' => get_stylesheet_directory() . '/partials/blocks/text-over-image-block.php'
+    ));
+  }
+}
+
+add_action('acf/init', 'afspacemuseum_acf_options_page');
+function afspacemuseum_acf_options_page(){
+  if(function_exists('acf_add_options_page')){
+    acf_add_options_page(array(
+      'page_title' => esc_html__('Theme Settings', 'afspacemuseum'),
+      'menu_title' => esc_html__('Theme Settings', 'afspacemuseum'),
+      'menu_slug' => 'theme-settings',
+      'parent_slug' => '',
+      'capability' => 'edit_posts'
+    ));
+
+    acf_add_options_sub_page(array(
+      'page_title' => esc_html__('Logos', 'afspacemuseum'),
+      'menu_title' => esc_html__('Logos', 'afspacemuseum'),
+      'parent_slug' => 'theme-settings'
+    ));
+
+    acf_add_options_sub_page(array(
+      'page_title' => esc_html__('Contact Info', 'afspacemuseum'),
+      'menu_title' => esc_html__('Contact Info', 'afspacemuseum'),
+      'parent_slug' => 'theme-settings'
+    ));
   }
 }
 
