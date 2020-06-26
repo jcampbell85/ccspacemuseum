@@ -182,6 +182,32 @@ function afspacemuseum_create_post_types(){
   );
   register_post_type('galleries', $galleries_args);
 
+  register_taxonomy(
+    'gallery_categories',
+    'galleries',
+    array(
+      'hierarchical',
+      'show_admin_column' => true,
+      'public' => true,
+      'show_in_rest' => true,
+      'labels' => array(
+        'name' => esc_html__('Gallery Categories', 'afspacemuseum'),
+        'singular_name' => esc_html__('Gallery Category', 'afspacemuseum'),
+        'all_items' => esc_html__('All Gallery Categories', 'afspacemuseum'),
+        'edit_item' => esc_html__('Edit Gallery Category', 'afspacemuseum'),
+        'view_item' => esc_html__('View Gallery Category', 'afspacemuseum'),
+        'update_item' => esc_html__('Update Gallery Category', 'afspacemuseum'),
+        'add_new_item' => esc_html__('Add New Gallery Category', 'afspacemuseum'),
+        'parent_item' => esc_html__('Parent Gallery Category', 'afspacemuseum'),
+        'search_items' => esc_html__('Search Gallery Categories', 'afspacemuseum'),
+        'popular_items' => esc_html__('Popular Gallery Categories', 'afspacemuseum'),
+        'add_or_remove_item' => esc_html__('Add or Remove Gallery Category', 'afspacemuseum'),
+        'not_found' => esc_html__('No Gallery Categories Found', 'afspacemuseum'),
+        'back_to_items' => esc_html__('Back to Gallery Categories', 'afspacemuseum')
+      )
+    )
+  );
+
   $missileer_labels = array(
     'name' => esc_html_x('Missileers', 'post type name', 'afspacemuseum'),
     'singular_name' => esc_html_x('Missileer', 'post type singular name', 'afspacemuseum'),
