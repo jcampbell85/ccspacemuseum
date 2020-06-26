@@ -25,6 +25,10 @@
                 $card_description = $exhibit->description;
                 $card_link = get_term_link($exhibit);
                 $card_image = get_field('exhibit_image', $exhibit);
+                if(!$card_image){
+                  $card_image_object = get_field('default_exhibit_image', 'option');
+                  $card_image = $card_image_object['url'];
+                }
 
                 include(locate_template('partials/text-over-image-cards.php', false, false));
               }
