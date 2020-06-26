@@ -132,7 +132,7 @@ require_once dirname(__FILE__) . '/includes/afspacemuseum-post-types.php';
 
 add_action('init', 'afspacemuseum_create_post_types');
 
-add_filter('block_categories', 'afspacemuseum_custom_block_category', 10, 2);
+add_filter('block_categories', 'afspacemuseum_custom_block_categories', 10, 2);
 function afspacemuseum_custom_block_categories($categories, $post){
   return array_merge(
     $categories,
@@ -147,7 +147,7 @@ function afspacemuseum_custom_block_categories($categories, $post){
 }
 
 add_action('acf/init', 'afspacemuseum_register_blocks');
-function afspacemuseum_register_block(){
+function afspacemuseum_register_blocks(){
   if(function_exists('acf_register_block_type')){
     acf_register_block_type(array(
       'name' => 'prestyled_button',
