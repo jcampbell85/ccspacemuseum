@@ -9,7 +9,6 @@
         </article>
       <?php endif; ?>
 
-      <?php get_template_part('partials/loop', 'exhibits'); ?>
       <?php
         $exhibits = get_terms(array(
           'taxonomy' => 'exhibits',

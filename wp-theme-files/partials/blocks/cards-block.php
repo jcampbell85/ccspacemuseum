@@ -1,11 +1,3 @@
-<?php if(have_rows('cards')): ?>
-  <div class="card-deck">
-    <?php while(have_rows('cards')): the_row(); ?>
-
-    <?php endwhile; ?>
-  </div>
-<?php endif; ?>
-
 <?php
 if(have_rows('cards')){
   echo '<div class="card-deck">';
