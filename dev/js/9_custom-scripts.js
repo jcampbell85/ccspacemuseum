@@ -32,4 +32,21 @@ jQuery(document).ready(function($){
   $('#btn-search').on('click', function(){
     $('#search-bar').toggleClass('show-search-bar');
   });
+
+  var swiperSettings = { 
+    loop: true, 
+    autoHeight: true, 
+    pagination: { 
+      el: '.swiper-pagination', 
+      clickable: true, 
+      renderBullet: function (index, className) { 
+        return '<span class="' + className + '"><span></span></span>'; 
+      } 
+    } 
+  };
+
+  $('.gallery').each(function(index){
+    var galleryName = $(this).attr('id');
+    var gallery = new Swiper('#' + galleryName + ' .swiper-container', swiperSettings);
+  });
 });
