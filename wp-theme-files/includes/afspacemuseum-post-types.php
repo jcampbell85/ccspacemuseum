@@ -110,7 +110,7 @@ function afspacemuseum_create_post_types(){
     'capability_type' => 'post',
     'public' => true,
     'menu_position' => 8,
-    'menu_icon' => 'dashicon-store',
+    'menu_icon' => 'dashicons-store',
     'query_var' => 'facilities',
     'has_archive' => false,
     'show_in_rest' => true,
