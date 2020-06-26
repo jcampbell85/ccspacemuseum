@@ -80,7 +80,7 @@ function afspacemuseum_header_fallback_menu(){ ?>
             <a href="<?php echo esc_url(home_url('our-foundation')); ?>" class="dropdown-item"><?php echo esc_html__('Our Foundation', 'afspacemuseum'); ?></a>
           </li>
           <li class="nav-item">
-            <a href="<?php echo esc_url(home_url('donate'); ?>" class="dropdown-item"><?php echo esc_html__('Donate', 'afspacemuseum'); ?></a>
+            <a href="<?php echo esc_url(home_url('donate')); ?>" class="dropdown-item"><?php echo esc_html__('Donate', 'afspacemuseum'); ?></a>
           </li>
           <li class="nav-item">
             <a href="<?php echo esc_url(home_url('volunteer')); ?>" class="dropdown-item"><?php echo esc_html__('Volunteer', 'afspacemuseum'); ?></a>
