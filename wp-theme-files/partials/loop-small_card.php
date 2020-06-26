@@ -3,7 +3,7 @@
     $card_image_url = get_the_post_thumbnail_url();
     if(!$card_image_url){
       if(is_singular('exhibits')){
-        $card_image = get_field('default_exhibit_image', 'option');
+        $card_image = get_field('default_artifact_image', 'option');
       }
       elseif(is_singular('facilities')){
         $card_image = get_field('default_facility_image', 'option');
