@@ -1,5 +1,5 @@
 <?php get_header(); ?>
-  <?php get_template_part('partials', 'exhibits_nav'); ?>
+  <?php get_template_part('partials/exhibits_nav'); ?>
 
 <main id="main">
   <div class="container">
@@ -39,6 +39,6 @@
     </div>
   <?php endif; ?>
 
-  <?php get_template_part('partials', 'bottom_links'); ?>
+  <?php get_template_part('partials/bottom_links'); ?>
 </main>
 <?php get_footer();

@@ -295,7 +295,7 @@ function missileer_get_issues(){
       }
     }
     else{
-      get_template_part('partials', 'no-content');
+      get_template_part('partials/no-content');
     }
   }
 

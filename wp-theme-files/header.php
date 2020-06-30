@@ -28,7 +28,7 @@
         </button>
 
         <div class="search-location mr-0 order-lg-12">
-          <button type="button" id="btn-search" class="btn-search" aria-label="<?php echo esc_html__('Toggle Search Field', 'afspacemuseum')); ?>">
+          <button type="button" id="btn-search" class="btn-search" aria-label="<?php echo esc_html__('Toggle Search Field', 'afspacemuseum'); ?>">
             <svg class="search-btn">
               <use xlink:href="#icon-search" />
             </svg>

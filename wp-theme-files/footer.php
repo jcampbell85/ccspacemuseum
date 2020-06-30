@@ -1,6 +1,6 @@
  <?php 
   if(get_field('show_quick_links')){
-    get_template_part('partials', 'quick_links');
+    get_template_part('partials/quick_links');
   }
 ?>
 
@@ -171,7 +171,7 @@
     }
   ?>
 
-  <?php get_template_part('partials', 'sprites.svg'); ?>
+  <?php get_template_part('partials/sprites.svg'); ?>
 
   <?php wp_footer(); ?>
 </body>

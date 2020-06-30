@@ -16,7 +16,7 @@
                     <div class="swiper-wrapper">
                       <?php
                         foreach($first_gallery_images as $gallery_image){
-                          include(locate_template('partials', 'gallery-slide.php'));
+                          include(locate_template('partials/gallery-slide.php'));
                         }
                       ?>
                     </div>
@@ -55,7 +55,7 @@
                         <div class="swiper-wrapper">
                           <?php
                             foreach($gallery_images as $gallery_image){
-                              include(locate_template('partials', 'gallery-slide.php'));
+                              include(locate_template('partials/gallery-slide.php'));
                             }
                           ?>
                         </div>

@@ -28,7 +28,7 @@
       }
     }
     else{
-      get_template_part('partials', 'no_content');
+      get_template_part('partials/no_content');
     }
   ?>
 </main>
