@@ -7,7 +7,7 @@
         <div class="row">
           <div class="col-md-6">
             <?php $first_gallery = $galleries[0]; ?>
-            <div class="gallery" id="<?php echo esc_attr($first_gallery['gallery_title']); ?>-0">
+            <div class="gallery mt-0" id="<?php echo esc_attr($first_gallery['gallery_title']); ?>-0">
               <h3 class="gallery-title"><?php echo esc_html($first_gallery['gallery_title']); ?></h3>
               <?php 
                 $first_gallery_images = $first_gallery['gallery_images'];
@@ -70,8 +70,8 @@
     <?php endif; ?>
 
     <div class="mt-5 text-center">
-      <a href="<?php echo esc_url(home_url('galleries')); ?>" class="btn-main btn-alt">Back to Main Archive</a>
-      <a href="<?php echo esc_url(home_url('exhibits')); ?>" class="btn-main">Our Exhibits</a>
+      <a href="<?php echo esc_url(home_url('galleries')); ?>" class="btn-main btn-alt"><?php echo esc_html__('Back to Main Archive', 'afspacemuseum'); ?></a>
+      <a href="<?php echo esc_url(home_url('exhibits')); ?>" class="btn-main"><?php echo esc_html__('Our Exhibits', 'afspacemuseum'); ?></a>
     </div>
   </div>
 </main>
