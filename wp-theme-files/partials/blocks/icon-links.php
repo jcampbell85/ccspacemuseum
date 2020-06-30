@@ -11,7 +11,7 @@
         <img src="<?php echo esc_url($icon['url']); ?>" class="img-fluid d-block mx-auto" alt="<?php echo esc_attr($icon['alt']); ?>" />
         <h3><?php the_sub_field('icon_link_title'); ?></h3>
         <?php if($icon_description): ?>
-          <p><?php echo wp_kses_post($icon_description); ?></p>
+          <?php echo wp_kses_post($icon_description); ?>
         <?php endif; ?>
       </a>
 

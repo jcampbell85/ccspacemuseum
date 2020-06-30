@@ -81,7 +81,7 @@
           <section id="upcoming-launch" data-aos="fade-in">
             <div class="row">
               <div class="col-md-6" data-aos="fade-left" data-aos-delay="300">
-                <?php $upcoming_launch_image = get_field('upcoming_launch_image'); ?>
+                <?php $upcoming_launch_image = get_field('upcoming_launches_image'); ?>
                 <img src="<?php echo esc_url($upcoming_launch_image['url']); ?>" class="img-fluid d-block mx-auto" alt="<?php echo esc_attr($upcoming_launch_image['alt']); ?>" />
               </div>
               <div class="col-md-6 left-border" data-aos="fade-right" data-aos-delay="600">
@@ -206,8 +206,8 @@
                       echo apply_filters('the_content', $bottom_block_1_content);
                     echo '</div>';
 
-                    $bottom_block_1_link_1 = get_field('bottom_block_1_link_1');
-                    $bottom_block_1_link_2 = get_field('bottom_block_1_link_2');
+                    $bottom_block_1_link_1 = get_field('bottom_block_1_link_1_button_link');
+                    $bottom_block_1_link_2 = get_field('bottom_block_1_link_2_button_link');
                     if($bottom_block_1_link_1 || $bottom_block_1_link_2){
                       echo '<div class="reach-out-card__footer">';
                         if($bottom_block_1_link_1){
