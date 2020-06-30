@@ -61,13 +61,19 @@
               <?php if(have_rows('visit_links')): while(have_rows('visit_links')): the_row(); ?>
                 <div class="row image-title-learn-more">
                   <div class="col-md-6">
-                    <?php $visit_link_image = get_sub_field('visit_link_image'); ?>
-                    <img src="<?php echo esc_url($visit_link_image['url']); ?>" class="img-fluid d-block mx-auto" alt="<?php echo esc_attr($visit_link_image['alt']); ?>" />
+                    <?php 
+                      $visit_link_image = get_sub_field('visit_link_image'); 
+                      if($visit_link_image): ?>
+                        <img src="<?php echo esc_url($visit_link_image['url']); ?>" class="img-fluid d-block mx-auto" alt="<?php echo esc_attr($visit_link_image['alt']); ?>" />
+                      <?php endif; ?>
                   </div>
                   <div class="col-md-6 add-border">
                     <h3><?php the_sub_field('visit_link_title'); ?></h3>
-                    <?php $visit_link = get_sub_field('visit_link'); ?>
-                    <a href="<?php echo esc_url($visit_link['url']); ?>" class="btn-main btn-alt"><?php echo esc_html($visit_link['title']); ?></a>
+                    <?php 
+                      $visit_link = get_sub_field('visit_link'); 
+                      if($visit_link): ?>
+                        <a href="<?php echo esc_url($visit_link['url']); ?>" class="btn-main btn-alt"><?php echo esc_html($visit_link['title']); ?></a>
+                      <?php endif; ?>
                   </div>
                 </div>
               <?php endwhile; endif; ?>
@@ -236,7 +242,7 @@
                 ?>
 
                 <div class="reach-out-card__footer">
-                  <a href="<?php echo esc_url(home_url('volunteer')); ?>" cla="btn-main btn-alt"><?php echo esc_html__('About Our Volunteers', 'afspacemuseum'); ?></a>
+                  <a href="<?php echo esc_url(home_url('volunteer')); ?>" class="btn-main btn-alt"><?php echo esc_html__('About Our Volunteers', 'afspacemuseum'); ?></a>
                   <button type="button" class="btn-main" data-toggle="modal" data-target="#volunteers-modal"><?php echo esc_html__('Sign Up Now', 'afspacemuseum'); ?></button>
                 </div>
               </div>

@@ -156,7 +156,7 @@ function afspacemuseum_register_blocks(){
       'category' => 'custom-blocks',
       'mode' => 'auto',
       'align' => 'full',
-      'render_template' => get_stylesheet_directory() . '/partials/blocks/prestyled_button.php'
+      'render_template' => get_stylesheet_directory() . '/partials/blocks/prestyled-button.php'
     ));
 
     acf_register_block_type(array(

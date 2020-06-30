@@ -69,76 +69,83 @@
   </header>
 
 <?php
-  switch(get_field('hero_style')){
-    case 'slideshow': ?>
-      <?php if(have_rows('hero_slides')): ?>
-        <section id="hero" class="hp-hero">
-          <div class="swiper-container">
-            <div class="swiper-wrapper">
-              <?php while(have_rows('hero_slides')): the_row(); ?>
-                <?php
-                  $slide_image = get_field('slide_background_image');
-                  $slide_image_css = get_field('slide_background_image_css');
+if(have_rows('hero_style')){
+  while(have_rows('hero_style')){
+    the_row();
+    $hero_style = get_row_layout();
+    switch($hero_style){
+      case 'slideshow': ?>
+        <?php if(have_rows('hero_slides')): ?>
+          <section id="hero" class="hp-hero">
+            <div class="swiper-container">
+              <div class="swiper-wrapper">
+                <?php while(have_rows('hero_slides')): the_row(); ?>
+                  <?php
+                    $slide_image = get_sub_field('slide_background_image');
+                    $slide_image_css = get_sub_field('slide_background_image_css');
 
-                  $slide_link = get_field('slide_caption_link');
-                ?>
-                <div class="swiper-slide" style="background-image:url(<?php echo esc_url($slide_image['url']); ?>); <?php echo esc_attr($slide_image_css); ?>">
-                  <div class="container">
-                    <div class="hero-caption">
-                      <div class="row">
-                        <div class="col-md-5 order-md-12 message" data-aos="fade-right">
-                          <p><?php the_sub_field('slide_caption'); ?></p>
-                        </div>
-                        <div class="col-md-7 order-md-1 title" data-aos="fade-left">
-                          <h1><?php the_field('slide_caption_title'); ?></h1>
-                          <?php if($slide_link): ?>
-                            <a href="<?php echo esc_url($slide_link['url']); ?>" class="btn-main btn-transparent"><?php echo esc_html($slide_link['title']); ?></a>
-                          <?php endif; ?>
+                    $slide_link = get_sub_field('slide_caption_link');
+                  ?>
+                  <div class="swiper-slide" style="background-image:url(<?php echo esc_url($slide_image['url']); ?>); <?php echo esc_attr($slide_image_css); ?>">
+                    <div class="container">
+                      <div class="hero-caption">
+                        <div class="row">
+                          <div class="col-md-5 order-md-12 message" data-aos="fade-right">
+                            <p><?php the_sub_field('slide_caption'); ?></p>
+                          </div>
+                          <div class="col-md-7 order-md-1 title" data-aos="fade-left">
+                            <h1><?php the_sub_field('slide_caption_title'); ?></h1>
+                            <?php if($slide_link): ?>
+                              <a href="<?php echo esc_url($slide_link['url']); ?>" class="btn-main btn-transparent"><?php echo esc_html($slide_link['title']); ?></a>
+                            <?php endif; ?>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              <?php endwhile; ?>
-            </div>
+                <?php endwhile; ?>
+              </div>
 
-            <div class="swiper-pagination"></div>
+              <div class="swiper-pagination"></div>
+            </div>
+          </section>
+        <?php endif; ?>
+      <?php break;
+
+      case 'image_with_caption': ?>
+        <?php 
+          $hero_image = get_field('hero_background_image');
+          $hero_image_css = get_field('hero_background_image_css');
+
+          $hero_link = get_field('hero_caption_link');
+        ?>
+        <section id="hero" class="hero" style="background-image:url(<?php echo esc_url($hero_image['url']); ?>); <?php echo esc_attr($hero_image_css); ?>">
+          <div class="container">
+            <div class="hero-caption">
+              <div class="row">
+                <div class="col-sm-5 title" data-aos="fade-left">
+                  <h1><?php the_field('hero_caption_title'); ?></h1>
+                  <?php if($hero_link): ?>
+                    <a href="<?php echo esc_url($hero_link['url']); ?>" class="btn-main btn-transparent"><?php echo esc_html($hero_link['title']); ?></a>
+                  <?php endif; ?>
+                </div>
+                <div class="col-sm-7 story" data-aos="fade-right">
+                  <?php the_field('hero_caption'); ?>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
-      <?php endif; ?>
-    <?php break;
+      <?php break;
 
-    case 'image_with_caption': ?>
-      <?php 
-        $hero_image = get_field('hero_background_image');
-        $hero_image_css = get_field('hero_background_image_css');
-
-        $hero_link = get_field('hero_caption_link');
-      ?>
-      <section id="hero" class="hero" style="background-image:url(<?php echo esc_url($hero_image['url']); ?>); <?php echo esc_attr($hero_image_css); ?>">
-        <div class="container">
-          <div class="hero-caption">
-            <div class="row">
-              <div class="col-sm-5 title" data-aos="fade-left">
-                <h1><?php the_field('hero_caption_title'); ?></h1>
-                <?php if($hero_link): ?>
-                  <a href="<?php echo esc_url($hero_link['url']); ?>" class="btn-main btn-transparent"><?php echo esc_html($hero_link['title']); ?></a>
-                <?php endif; ?>
-              </div>
-              <div class="col-sm-7 story" data-aos="fade-right">
-                <?php the_field('hero_caption'); ?>
-              </div>
-            </div>
+      default: ?>
+        <section id="hero" class="title-hero">
+          <div class="container">
+            <h1><?php the_field('page_title'); ?></h1>
           </div>
-        </div>
-      </section>
-    <?php break;
+        </section>
 
-    default: ?>
-      <section id="hero" class="title-hero">
-        <div class="container">
-          <h1><?php the_field('page_title'); ?></h1>
-        </div>
-      </section>
-
-<?php } ?>
+<?php 
+    } //end switch
+  } //end while
+} //end if

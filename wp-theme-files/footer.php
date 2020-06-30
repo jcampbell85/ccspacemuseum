@@ -147,7 +147,7 @@
                     <div class="footer-contact-info">
                       <h4><?php echo esc_html__('CONTACT', 'afspacemuseum'); ?></h4>
                       <address>
-                        <?php wp_kses_post($address); ?>
+                        <?php echo wp_kses_post($address); ?>
                       </address>
                     </div>
                 <?php endif; ?>
