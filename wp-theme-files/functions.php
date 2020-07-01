@@ -256,11 +256,10 @@ function afspacemuseum_get_button_class($button_style){
   return $button_class;
 }
 
-add_action('wp_ajax_missileer_get_issues', 'missileer_get_issues');
-add_action('wp_ajax_nopriv_missileer_get_issues', 'missileer_get_issues');
-
-function missileer_get_issues(){
-  check_ajax_referer('afspacemuseum_ajax_nonce', 'nonce');
+add_action('wp_ajax_missileer_get_issues', 'missileer_issues');
+add_action('wp_ajax_nopriv_missileer_get_issues', 'missileer_issues');
+function missileer_issues(){
+  check_ajax_referer('afspacemuseum_ajax_nonce', 'ajax_nonce');
 
   if(isset($_POST['missileer_year'])){
     $year = $_POST['missileer_year'];
@@ -271,6 +270,7 @@ function missileer_get_issues(){
     ));
 
     if($missileer_issues->have_posts()){
+      echo '<div class="card-deck">';
       while($missileer_issues->have_posts()){
         $missileer_issues->the_post();
 
@@ -285,7 +285,7 @@ function missileer_get_issues(){
         if(have_rows('missileer_issues')){
           while(have_rows('missileer_issues')){
             the_row();
-            $card_file = get_field('missileer_issue');
+            $card_file = get_sub_field('missileer_issue');
             $card_link = $card_file['url'];
             $card_title = $card_file['title'];
 
@@ -293,10 +293,14 @@ function missileer_get_issues(){
           }
         }
       }
+      echo '</div>';
     }
     else{
+      echo '<div class="card-deck">';
       get_template_part('partials/no-content');
+      echo '</div>';
     }
+
   }
 
   wp_die();

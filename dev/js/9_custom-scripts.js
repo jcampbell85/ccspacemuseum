@@ -60,19 +60,20 @@ jQuery(document).ready(function($){
     var data = {
       'action': 'missileer_get_issues',
       'missileer_year': missileerYear,
-      'nonce': afspacemuseum_settings.ajax_nonce
+      'ajax_nonce': afspacemuseum_settings.ajax_nonce
     }
 
     $.post(afspacemuseum_settings.afspacemuseum_ajaxurl, data, function(response){
+      //console.log(response);
       if(response != 0){
-        $('#missileer-issues > *').fadeOut(function(){
+        $('#missileer-issues .card-deck').fadeOut(function(){
           $('#missileer-issues').html(response).fadeIn(function(){
             $spinner.toggleClass('d-none');
           });
         });
       }
       else{
-        $('#missileer-issues > *').fadeOut(function(){
+        $('#missileer-issues .card-deck').fadeOut(function(){
           $('#missileer-issues').html(afspacemuseum_settings.error).fadeIn();
           $spinner.toggleClass('d-none');
         });

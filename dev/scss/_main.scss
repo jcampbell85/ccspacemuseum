@@ -98,3 +98,18 @@ section{
   float: left;
   margin: 25px 25px 0px 25px;
 }
+
+#select-year-nav{
+  text-align: center;
+}
+#year-selector{
+  &.dropdown-menu.show{
+    height: 335px;
+    overflow-y: scroll;
+  }
+  .not-available{
+    display: block;
+    padding: 4px 24px;
+    color: #999;
+  }
+}
