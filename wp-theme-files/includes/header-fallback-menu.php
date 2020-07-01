@@ -11,7 +11,7 @@ function afspacemuseum_header_fallback_menu(){ ?>
         <a href="#" class="nav-link dropdown-toggle text-nowrap" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="<?php echo esc_attr__('The Museum', 'afspacemuseum'); ?>"><?php echo esc_html__('The Museum', 'afspacemuseum'); ?></a>
         <ul class="dropdown-menu">
           <li class="nav-item">
-            <a href="<?php echo esc_url(home_url('about-us')); ?>" class="dropdown-item"><?php echo esc_html__('About Us', 'afspacemuseum'); ?></a>
+            <a href="<?php echo esc_url(home_url('about')); ?>" class="dropdown-item"><?php echo esc_html__('About Us', 'afspacemuseum'); ?></a>
           </li>
           <li class="nav-item">
             <a href="<?php echo esc_url(home_url('sands-space-history-center')); ?>" class="dropdown-item"><?php echo esc_html__('Sands Space History Center', 'afspacemuseum'); ?></a>

@@ -26,7 +26,7 @@
             <?php the_sub_field('timeline_content'); ?>
 
             <?php 
-              $timeline_link_class = afspacemuseum_get_button_class(get_field('timeline_link_button_style'));
+              $timeline_link_class = afspacemuseum_get_button_class(get_sub_field('timeline_link_button_style'));
               $timeline_link = get_sub_field('timeline_link_button_link'); 
             ?>
             <a href="<?php echo esc_url($timeline_link['url']); ?>" class="<?php echo $timeline_link_class; ?>"><?php echo esc_html($timeline_link['title']); ?></a>

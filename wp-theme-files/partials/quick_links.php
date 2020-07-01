@@ -6,7 +6,7 @@
 
           <?php 
             $quick_link = get_sub_field('quick_link'); 
-            $quick_link_svg_icon_id = get_field('quick_link_svg_icon_id');
+            $quick_link_svg_icon_id = get_sub_field('quick_link_svg_icon_id');
           ?>
           <a href="<?php echo esc_url($quick_link['url']); ?>" class="quick-link">
             <?php if($quick_link_svg_icon_id): ?>

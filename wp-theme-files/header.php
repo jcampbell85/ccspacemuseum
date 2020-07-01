@@ -114,23 +114,23 @@ if(have_rows('hero_style')){
 
       case 'image_with_caption': ?>
         <?php 
-          $hero_image = get_field('hero_background_image');
-          $hero_image_css = get_field('hero_background_image_css');
+          $hero_image = get_sub_field('hero_background_image');
+          $hero_image_css = get_sub_field('hero_background_image_css');
 
-          $hero_link = get_field('hero_caption_link');
+          $hero_link = get_sub_field('hero_caption_link');
         ?>
         <section id="hero" class="hero" style="background-image:url(<?php echo esc_url($hero_image['url']); ?>); <?php echo esc_attr($hero_image_css); ?>">
           <div class="container">
             <div class="hero-caption">
               <div class="row">
                 <div class="col-sm-5 title" data-aos="fade-left">
-                  <h1><?php the_field('hero_caption_title'); ?></h1>
+                  <h1><?php the_sub_field('hero_caption_title'); ?></h1>
                   <?php if($hero_link): ?>
                     <a href="<?php echo esc_url($hero_link['url']); ?>" class="btn-main btn-transparent"><?php echo esc_html($hero_link['title']); ?></a>
                   <?php endif; ?>
                 </div>
                 <div class="col-sm-7 story" data-aos="fade-right">
-                  <?php the_field('hero_caption'); ?>
+                  <?php the_sub_field('hero_caption'); ?>
                 </div>
               </div>
             </div>
@@ -141,7 +141,7 @@ if(have_rows('hero_style')){
       default: ?>
         <section id="hero" class="title-hero">
           <div class="container">
-            <h1><?php the_field('page_title'); ?></h1>
+            <h1><?php the_sub_field('page_title'); ?></h1>
           </div>
         </section>
 

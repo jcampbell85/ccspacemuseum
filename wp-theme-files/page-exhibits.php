@@ -16,7 +16,7 @@
   <?php
     $exhibits = get_terms(array(
       'taxonomy' => 'exhibits',
-      'orderby' => 'menu_order',
+      'orderby' => 'term_order',
       'hide_empty' => false,
       'child_of' => false
     ));

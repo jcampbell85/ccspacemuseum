@@ -33,7 +33,7 @@
           <?php
             $facility_types = get_terms(array(
               'taxonomy' => 'facility_types',
-              'orderby' => 'menu_order',
+              'orderby' => 'term_order',
               'hide_empty' => true,
               'child_of' => false
             ));
