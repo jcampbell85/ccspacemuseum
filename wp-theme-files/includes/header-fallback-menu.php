@@ -63,7 +63,7 @@ function afspacemuseum_header_fallback_menu(){ ?>
             <a href="<?php echo esc_url(home_url('research-library')); ?>" class="dropdown-item"><?php echo esc_html__('Research Library', 'afspacemuseum'); ?></a>
           </li>
           <li class="nav-item">
-            <a href="<?php echo esc_url(home_url('missile-photograph-collection')); ?>" class="dropdown-item"><?php echo esc_html__('Missile Photograph Collection', 'afspacemuseum'); ?></a>
+            <a href="<?php echo esc_url(home_url('galleries')); ?>" class="dropdown-item"><?php echo esc_html__('Missile Photograph Collection', 'afspacemuseum'); ?></a>
           </li>
           <li class="nav-item">
             <a href="<?php echo esc_url(home_url('missileer-archives')); ?>" class="dropdown-item"><?php echo esc_html__('"Missileer" Archives', 'afspacemuseum'); ?></a>

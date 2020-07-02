@@ -5,7 +5,7 @@
   <div class="card-body">
     <h3 class="card-title"><?php echo esc_html($card_title); ?></h3>
     <?php
-      if($card_description){
+      if(isset($card_description)){
         echo wp_kses_post($card_description);
       }
     ?>
