@@ -4,8 +4,8 @@ $gallery_slug = sanitize_title($gallery_title);
 $gallery_images = get_field('gallery_images');
 
 if(isset($gallery_images)): ?>
-  <div class="gallery" id="<?php echo esc_attr($gallery_title); ?>">
-    <h3 class="gallery-title"><?php echo esc_html($gallery['gallery_title']); ?></h3>
+  <div class="gallery" id="<?php echo esc_attr($gallery_slug); ?>">
+    <h3 class="gallery-title"><?php echo esc_html($gallery_title); ?></h3>
 
     <?php include(locate_template('partials/swiper-gallery.php')); ?>
 

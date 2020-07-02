@@ -114,7 +114,7 @@ function afspacemuseum_create_post_types(){
     'query_var' => 'facilities',
     'has_archive' => false,
     'show_in_rest' => true,
-    'support' => array(
+    'supports' => array(
       'title',
       'editor',
       'custom-fields',

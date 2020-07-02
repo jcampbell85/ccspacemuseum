@@ -5,7 +5,7 @@
   
       </article>
     </div>
-    <div class="header-banner">
+    <div class="header-banner mb-5">
       <h2><?php echo esc_html($banner_text); ?></h2>
     </div>
     <div class="container">

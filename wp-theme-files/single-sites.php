@@ -32,7 +32,7 @@
 
           <?php
             $facility_types = get_terms(array(
-              'taxonomy' => 'facility_types',
+              'taxonomy' => 'facility_type',
               'orderby' => 'term_order',
               'hide_empty' => true,
               'child_of' => false
@@ -46,7 +46,7 @@
                   'orderby' => 'menu_order',
                   'tax_query' => array(
                     array(
-                      'taxonomy' => 'facility_types',
+                      'taxonomy' => 'facility_type',
                       'field' => 'slug',
                       'terms' => $facility_type->slug
                     )
@@ -63,7 +63,7 @@
                 if($facilities->have_posts()): ?>
 
                   <div class="facility_type">
-                    <h3><?php echo esc_html($facility_type->name); ?></h3>
+                    <h2><?php echo esc_html($facility_type->name); ?></h2>
                     <div class="card-deck">
                       <?php while($facilities->have_posts()): $facilities->the_post(); ?>
                         <?php get_template_part('partials/loop', 'small_card'); ?>

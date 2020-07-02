@@ -204,7 +204,7 @@ function afspacemuseum_register_blocks(){
       'title' => esc_html__('Custom Gallery', 'afspacemuseum'),
       'description' => esc_html__('Add a custom image gallery.', 'afspacemuseum'),
       'category' => 'custom-blocks',
-      'mode' => 'auto',
+      'mode' => 'edit',
       'align' => 'full',
       'render_template' => get_stylesheet_directory() . '/partials/blocks/gallery-block.php'
     ));
