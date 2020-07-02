@@ -15,8 +15,12 @@
  @import "../../node_modules/bootstrap/scss/card";
  @import "../../node_modules/bootstrap/scss/images";
 
+ /* vendors */
+ @import "includes/vendors/swiper";
+
 /* modules */
 @import "includes/modules/buttons";
 @import "includes/modules/header-banner";
 @import "includes/modules/cards";
 @import "includes/modules/icon-links";
+@import "includes/modules/sliders";

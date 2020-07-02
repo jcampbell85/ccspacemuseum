@@ -198,6 +198,16 @@ function afspacemuseum_register_blocks(){
       'align' => 'full',
       'render_template' => get_stylesheet_directory() . '/partials/blocks/text-over-image-block.php'
     ));
+
+    acf_register_block_type(array(
+      'name' => 'custom-gallery',
+      'title' => esc_html__('Custom Gallery', 'afspacemuseum'),
+      'description' => esc_html__('Add a custom image gallery.', 'afspacemuseum'),
+      'category' => 'custom-blocks',
+      'mode' => 'auto',
+      'align' => 'full',
+      'render_template' => get_stylesheet_directory() . '/partials/blocks/gallery-block.php'
+    ));
   }
 }
 

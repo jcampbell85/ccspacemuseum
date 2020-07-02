@@ -11,7 +11,7 @@
               $first_gallery_title = sanitize_title($first_gallery['gallery_title']);
             ?>
             <div class="gallery mt-0" id="<?php echo esc_attr($first_gallery_title); ?>-0">
-              <h3 class="gallery-title"><?php echo esc_html($first_gallery_title); ?></h3>
+              <h3 class="gallery-title"><?php echo esc_html($first_gallery['gallery_title']); ?></h3>
               <?php 
                 $first_gallery_images = $first_gallery['gallery_images'];
                 if($first_gallery_images): ?>
@@ -49,26 +49,20 @@
             <?php if($i > 0): ?>
 
               <div class="col-md-6">
-                <?php $gallery_title = sanitize_title($gallery['gallery_title']); ?>
-                <div class="gallery" id="<?php echo esc_attr($gallery_title) . '-' . $i; ?>">
-                  <h3 class="gallery-title"><?php echo esc_html($gallery_title); ?></h3>
-                  <?php
-                    $gallery_images = $gallery['gallery_images'];
-                    if($gallery_images): ?>
-                      <div class="swiper-container">
-                        <div class="swiper-wrapper">
-                          <?php
-                            foreach($gallery_images as $gallery_image){
-                              include(locate_template('partials/gallery-slide.php'));
-                            }
-                          ?>
-                        </div>
-                        <div class="swiper-pagination"></div>
-                      </div>
-                  <?php endif; ?>
-                </div>
-              </div>
+                <?php 
+                  $gallery_title = sanitize_title($gallery['gallery_title']); 
+                  $gallery_images = $gallery['gallery_images'];
 
+                  if(isset($gallery_images)): ?>
+                    <div class="gallery" id="<?php echo esc_attr($gallery_title) . '-' . $i; ?>">
+                      <h3 class="gallery-title"><?php echo esc_html($gallery['gallery_title']); ?></h3>
+
+                      <?php include(locate_template('partials/swiper-gallery.php')); ?>
+
+                    </div>
+                  <?php endif; ?>
+              </div>
+              
             <?php endif; ?>
           <?php $i++; endforeach; ?>
         </div>
