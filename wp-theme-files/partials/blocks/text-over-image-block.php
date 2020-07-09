@@ -1,6 +1,6 @@
 <?php if(have_rows('text_over_image_cards')): ?>
   <div class="text-over-image-cards">
-    <?php while(have_rows('text_over_image_cards')): the_row(): ?>
+    <?php while(have_rows('text_over_image_cards')): the_row(); ?>
 
       <?php
         $card_title = get_sub_field('text_over_image_card_title');
