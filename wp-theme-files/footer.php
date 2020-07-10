@@ -169,6 +169,10 @@
       get_template_part('partials/modal', 'newsletter');
       get_template_part('partials/modal', 'volunteers');
     }
+
+    if(is_page('volunteer')){
+      get_template_part('partials/modal', 'volunteers');
+    }
   ?>
 
   <?php get_template_part('partials/sprites.svg'); ?>
