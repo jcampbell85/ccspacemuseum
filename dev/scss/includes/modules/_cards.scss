@@ -1,0 +1,155 @@
+.card-deck{
+  justify-content: center;
+
+  .card-img-top{
+    border-radius: 0;
+    position: relative;
+
+    img{
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    &::after{
+      content:"";
+      position: absolute;
+      height: 100%;
+      width: 100%;
+      top: 0;
+      left: 0;
+      background-color: $color-main;
+      opacity: 0;
+      z-index: 3;
+      transition: opacity .2s ease;
+    }
+  }
+
+  .card{
+    flex: 1 0 30%;
+    margin-top: 40px;
+    border: none;
+    text-decoration: none;
+    font-weight: $font-weight-normal;
+    max-width: 435px;
+    transition: all .2s ease;
+
+    &:hover,
+    &:focus{
+      box-shadow: 3px 3px 10px $color-gray;
+      margin-top: 28px;
+
+      .card-img-top::after{
+        opacity: .3;
+      }
+    }
+
+    &.small-card{
+      flex-direction: row;
+      width: 100%;
+      flex: 1 0 46%;
+      background-color: #e2e2e2;
+
+      .card-img-top{
+        max-width: 200px;
+        min-height: 160px;
+        /*display: flex;*/
+        align-items: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center center;
+      }
+
+      .card-body{
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 10px;
+
+        .card-title{
+          color: $color-gray;
+          text-transform: none;
+          text-decoration: none;
+
+          h3{
+            font-weight: $font-weight-medium;
+            color: $color-gray;
+            margin-bottom: 0;
+          }
+
+          &:hover,
+          &:focus{
+            text-decoration: underline;
+          }
+
+          .subtitle{
+            font-size: 1rem;
+            display: block;
+            font-weight: $font-weight-normal;
+          }
+        }
+      }
+
+      .right-arrow{
+        height: 30px;
+        width: 30px;
+        fill: $color-alt;
+      }
+      .sunglasses{
+        height: 18px;
+        width: 40px;
+        fill: $color-alt;
+      }
+      .sunburst-icon{
+        height: 18px;
+        width: 18px;
+        fill: $color-alt;
+      }
+
+      .card-links{
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .card-link{
+        align-self: flex-end;
+        text-decoration: none;
+
+        &:hover,
+        &:focus{
+          .right-arrow{
+            fill: $color-main;
+          }
+          .sunglasses{
+            fill: $color-main;
+          }
+          .sunburst{
+            fill: $color-main;
+          }
+        }
+      }
+
+    }
+  }
+
+  @include media-breakpoint-only(xs){
+    .card{
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  .card-body{
+    background-color: $color-light-gray;
+
+    .card-title{
+      color: $color-alt;
+      font-weight: $font-weight-black;
+      text-transform: uppercase;
+    }
+
+    p{
+      color: $color-main;
+    }
+  }
+}

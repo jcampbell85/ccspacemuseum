@@ -79,4 +79,3 @@ Archive/
 .vscode/
 node_modules/
 **/vendors/*
-package-lock.json

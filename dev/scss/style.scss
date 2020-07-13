@@ -1,5 +1,5 @@
 /*!
-  Theme Name: The theme name
+  Theme Name: Air Force Space & Missile Museum
   Theme Author: Childress Agency
   Theme Author URI: https://childressagency.com
   Version: 1.0
@@ -14,7 +14,10 @@
 /*************************************
 * bootstrap and vendor scss files
 *************************************/
-@import "includes/bootstrap";
+@import "includes/vendors/bootstrap";
+@import "includes/vendors/aos";
+@import "includes/vendors/swiper";
+@import "includes/vendors/fontawesome";
 
 /*************************************
 * main scss file with global styles
@@ -24,3 +27,21 @@
 /*************************************
 * scss partial files
 *************************************/
+/* modules */
+@import "includes/modules/buttons";
+@import "includes/modules/text-over-image";
+@import "includes/modules/quick-links";
+@import "includes/modules/cards";
+@import "includes/modules/icon-links";
+@import "includes/modules/address-with-marker";
+@import "includes/modules/sliders";
+@import "includes/modules/header-banner";
+
+/* sections */
+@import "includes/header";
+@import "includes/hero";
+@import "includes/subnav";
+@import "includes/timeline";
+@import "includes/homepage";
+@import "includes/footer";
+@import "includes/forms";

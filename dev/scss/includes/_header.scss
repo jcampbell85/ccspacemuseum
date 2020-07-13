@@ -1,0 +1,128 @@
+#header{
+  position: relative; 
+
+  .navbar-logo{
+    width: auto;
+    max-width: 100%;
+    display: block;
+  }
+
+  .search-location{
+    margin-left: 25px;
+  }
+  .btn-search{
+    background-color: transparent;
+    border: none;
+
+    &:hover,
+    &:focus{
+      outline: none;
+    }
+  }
+
+  svg.search-btn,
+  svg.location-btn{
+    width: 50px;
+    height: 50px;
+    fill: $color-main;
+
+    &:hover,
+    &:focus{
+      fill: $color-alt;
+      text-decoration: none;
+    }
+  }
+
+  .navbar-toggler{
+    margin-left: auto;
+    margin-right: 0;
+  }
+  .icon-bars{
+    width: 50px;
+    height: 50px;
+    fill: $color-main;
+  }
+
+  @include media-breakpoint-only(xs){
+    .search-location{
+      margin-left: auto;
+    }
+  }
+}
+
+#header-nav{
+  .nav-link{
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    color: $color-main;
+    font-weight: $font-weight-normal;
+    text-decoration: none;
+
+    &::before{
+      content: attr(title);
+      height: 0;
+      overflow: hidden;
+      visibility: hidden;
+      display: block;
+      text-transform: uppercase;
+      font-weight: $font-weight-bold;
+    }
+
+    &:hover,
+    &:focus{
+      font-weight: $font-weight-bold;
+      color: $color-main;
+    }
+  }
+
+  .nav-item.active{
+    .nav-link{
+      font-weight: $font-weight-bold;
+      color: $color-main;
+    }
+  }
+
+  .dropdown-item{
+    text-transform: uppercase;
+    font-size: 1.25rem;
+    color: $color-main;
+    position: relative;
+    padding-left: 45px;
+    font-weight: $font-weight-normal;
+    text-decoration: none;
+
+    &::before{
+      @extend .fas;
+      
+      content: "\f061";
+      position: absolute;
+      top: 9px;
+      left: 22px;
+      transition: all .2s ease;
+    }
+
+    &:hover::before{
+      left: 12px;
+    }
+
+    &:active,
+    &.active{
+      background-color: #f8f9fa;
+    }
+  }
+}
+
+@include media-breakpoint-down(md){
+  #header .navbar-nav{
+    padding-top: 25px;
+  }
+
+  #header-nav{
+    .dropdown-menu{
+      border: none;
+    }
+    .dropdown-item{
+      white-space: normal;
+    }
+  }
+}
