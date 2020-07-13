@@ -100,7 +100,7 @@ function afspacemuseum_admin_styles(){
 add_action('after_setup_theme', 'afspacemuseum_setup');
 function afspacemuseum_setup(){
   add_theme_support('post-thumbnails');
-  //set_post_thumbnail_size(320, 320);
+  add_image_size('card-thumb', 310, 290, true);
 
   add_theme_support(
     'html5',
