@@ -2,7 +2,9 @@
 <main id="main">
   <?php
     if(is_search()){
-      echo '<h2>' . esc_html__('Showing results for' , 'afspacemuseum') . '&nbsp;&ldquo;' . get_search_query() . '&rdquo;</h2>';
+      echo '<div class="container-fluid">';
+        echo '<h2>' . esc_html__('Showing results for' , 'afspacemuseum') . '&nbsp;&ldquo;' . get_search_query() . '&rdquo;</h2>';
+      echo '</div>';
     }
 
     if(have_posts()){
