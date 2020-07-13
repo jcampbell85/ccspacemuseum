@@ -33,7 +33,7 @@
               <use xlink:href="#icon-search" />
             </svg>
           </button>
-          <a href="<?php echo esc_url(home_url('locations-hours')); ?>" class="btn-location">
+          <a href="<?php echo esc_url(home_url('location-and-hours')); ?>" class="btn-location">
             <svg class="location-btn">
               <use xlink:href="#icon-map-marker" />
             </svg>
