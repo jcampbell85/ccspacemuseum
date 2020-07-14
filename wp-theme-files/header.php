@@ -69,8 +69,14 @@
   </header>
 
 <?php
-if(have_rows('hero_style')){
-  while(have_rows('hero_style')){
+if(is_tax('exhibits')){
+  $field_location = get_queried_object();
+}
+else{
+  $field_location = get_the_ID();
+}
+if(have_rows('hero_style', $field_location)){
+  while(have_rows('hero_style', $field_location)){
     the_row();
     $hero_style = get_row_layout();
     switch($hero_style){
