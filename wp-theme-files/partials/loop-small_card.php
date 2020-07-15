@@ -1,4 +1,3 @@
-<div class="card small-card">
   <?php
     $card_image_url = get_the_post_thumbnail_url();
     if(!$card_image_url){
@@ -27,9 +26,10 @@
     }
     $card_subtitle = get_field('card_subtitle');
   ?>
+<a href="<?php echo esc_url($card_link); ?>" class="card small-card">
   <div class="card-img-top" style="background-image:url(<?php echo esc_url($card_image_url); ?>);"></div>
   <div class="card-body">
-    <a href="<?php echo esc_url($card_link); ?>" class="card-title">
+    <div class="card-title">
       <h3><?php echo esc_html($card_title); ?><?php if(get_field('facility_never_built')){ echo '*'; } ?>
         <?php if(get_field('one_of_our_launch_sites')): ?>
           <span class="sunburst">
@@ -42,24 +42,24 @@
       <?php if($card_subtitle): ?>
         <span class="subtitle"><?php echo esc_html($card_subtitle); ?></span>
       <?php endif; ?>
-    </a>
+      </div>
     <div class="card-links">
-      <a href="<?php echo esc_url($card_link); ?>" class="card-link">
+      <div class="card-link">
         <svg class="right-arrow">
           <use xlink:href="#icon-arrow-right" />
         </svg>
-      </a>
+      </div>
       <?php
         $virtual_views = get_field('virtual_views');
         if($virtual_views):
           foreach($virtual_views as $virtual_view): ?>
-            <a href="<?php echo esc_url($virtual_view); ?>" class="card-link">
+            <div class="card-link">
               <svg class="sunglasses">
                 <use xlink:href="#icon-sunglasses" />
               </svg>
-            </a>
+          </div>
         <?php endforeach; ?>
       <?php endif; ?>
     </div>
   </div>
-</div>
+</a>
