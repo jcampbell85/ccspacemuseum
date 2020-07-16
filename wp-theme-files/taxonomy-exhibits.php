@@ -18,6 +18,8 @@
   $artifacts = new WP_Query(array(
     'post_type' => 'artifacts',
     'posts_per_page' => -1,
+    'orderby' => 'menu_order',
+    'order' => 'ASC',
     'tax_query' => array(
       array(
         'taxonomy' => 'exhibits',
