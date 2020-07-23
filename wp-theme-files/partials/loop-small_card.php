@@ -44,11 +44,6 @@
       <?php endif; ?>
       </div>
     <div class="card-links">
-      <div class="card-link">
-        <svg class="right-arrow">
-          <use xlink:href="#icon-arrow-right" />
-        </svg>
-      </div>
       <?php
         $virtual_views = get_field('virtual_views');
         if($virtual_views):
