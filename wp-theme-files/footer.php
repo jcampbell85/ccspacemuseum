@@ -143,14 +143,21 @@
                 <?php endif; ?>
                 <?php
                   $address = get_field('address', 'option');
-                  if($address): ?>
-                    <div class="footer-contact-info">
+                  $phone = get_field('main_phone_number', 'option');
+                  $email = get_field('main_email_address', 'option');
+                ?>
+                <div class="footer-contact-info">
+                  <?php if($address): ?>
                       <h4><?php echo esc_html__('CONTACT', 'afspacemuseum'); ?></h4>
                       <address>
                         <?php echo wp_kses_post($address); ?>
                       </address>
-                    </div>
-                <?php endif; ?>
+                  <?php endif; if($phone): ?>
+                    <p><?php echo esc_html($phone); ?></p>
+                  <?php endif; if($email): ?>
+                    <p><?php echo esc_html($email); ?></p>
+                  <?php endif; ?>
+                </div>
               </div>
             </div>
           </div>

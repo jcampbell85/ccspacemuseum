@@ -8,6 +8,8 @@ function show_template() {
   }
 }
 
+//add_filter('acf/settings/show_admin', '__return_false');
+
 add_action('wp_enqueue_scripts', 'jquery_cdn');
 function jquery_cdn(){
   if(!is_admin()){

@@ -185,7 +185,7 @@
                   <?php
                     $featured_item_5_link = get_field('featured_item_5_link');
                     if($featured_item_5_link): ?>
-                      <a href="<?php echo esc_url($featured_item_5_link); ?>" id="gallery-5" class="archive-gallery text-over-image">
+                      <a href="<?php echo esc_url($featured_item_5_link['url']); ?>" id="gallery-5" class="archive-gallery text-over-image">
                         <div class="caption">
                           <h3>
                             <svg class="search-icon">

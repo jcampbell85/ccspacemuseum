@@ -34,6 +34,7 @@
             $facility_types = get_terms(array(
               'taxonomy' => 'facility_type',
               'orderby' => 'term_order',
+              'order' => 'ASC',
               'hide_empty' => true,
               'child_of' => false
             ));
@@ -44,6 +45,7 @@
                   'post_type' => 'facilities',
                   'posts_per_page' => -1,
                   'orderby' => 'menu_order',
+                  'order' => 'ASC',
                   'tax_query' => array(
                     array(
                       'taxonomy' => 'facility_type',

@@ -41,6 +41,17 @@
                 <?php endwhile; ?>
               </ul>
             <?php endif; ?>
+
+            <?php
+              if(have_posts()){
+                while(have_posts()){
+                  the_post();
+                  echo '<article class="main-content">';
+                  the_content();
+                  echo '</article>';
+                }
+              }
+            ?>
           </div>
         </div>
 

@@ -18,6 +18,7 @@
       'post_type' => 'galleries',
       'posts_per_page' => -1,
       'orderby' => 'menu_order',
+      'order' => 'ASC',
       'status' => 'publish'
     ));
 
