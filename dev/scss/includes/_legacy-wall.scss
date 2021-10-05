@@ -1,0 +1,45 @@
+.marble{
+  background-image: url(images/marble.jpg);
+  background-repeat: repeat;
+  background-size: cover;
+  background-position: center;
+  border: 20px outset #eaeaea;
+  padding: 30px;
+  text-align: center;
+  margin: 20px;
+  max-width: 400px;
+
+  .in-memoriam,
+  .company-branch{
+    display: block;
+    color: #000;
+    font-style: italic;
+  }
+
+  h5{
+    color: #000;
+    font-weight: $font-weight-bold;
+    font-size: 32px;
+    margin-bottom: 0;
+  }
+
+  &.marble-small{
+    h5{
+      font-size: 26px;
+    }
+
+    &.marble-logo{
+      .media-body{
+        text-align: left;
+      }
+    }
+  }
+
+  &.marble-large{
+    img{
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: 20px;
+    }
+  }
+}

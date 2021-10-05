@@ -21,6 +21,10 @@
       z-index: 1;
       background-color: rgba(0, 0, 0, .2);
     }
+
+    &.hero-overlay:after{
+      background-color: rgba(0, 34, 101, .65);
+    }
   }
 
   .hero-caption{
@@ -76,3 +80,4 @@
     }
   }
 }
+
