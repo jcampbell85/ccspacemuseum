@@ -103,6 +103,7 @@ add_action('after_setup_theme', 'afspacemuseum_setup');
 function afspacemuseum_setup(){
   add_theme_support('post-thumbnails');
   add_image_size('card-thumb', 310, 290, true);
+  add_image_size('wall-logo', 75, 75, true);
 
   add_theme_support(
     'html5',

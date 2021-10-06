@@ -80,4 +80,41 @@ jQuery(document).ready(function($){
       }
     });
   });
+
+  var $wall = $('.wall').isotope({
+    itemSelector: '.brick',
+    layoutMode: 'masonry',
+    masonry: {
+      //columnWidth: 400,
+      gutter: 10,
+      fitWidth: true,
+      horizontalOrder: true
+    },
+    getSortData: {
+      name: '[data-name]',
+      nameDesc: '[data-name]',
+      date: '[data-date] parseInt',
+      dateDesc: '[data-date] parseInt'
+    }
+  });
+
+  $('.alpha-filters').on('change', function(){
+    var alphaFilter = this.value;
+    $wall.isotope({ filter: alphaFilter });
+  });
+
+  $('.branch-filters').on('change', function(){
+    var branchFilter = this.value;
+    $wall.isotope({ filter: branchFilter });
+  });
+
+  $('.sort-by').on('change', function(){
+    var sortByValue = this.value;
+    var sortByAsc = true;
+    if(sortByValue == 'nameDesc' || sortByValue == 'dateDesc'){
+      sortByAsc = false;
+    }
+
+    $wall.isotope({ sortBy: sortByValue, sortAscending: sortByAsc });
+  });
 });

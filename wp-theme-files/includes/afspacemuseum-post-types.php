@@ -239,4 +239,61 @@ function afspacemuseum_create_post_types(){
     )
   );
   register_post_type('missileers', $missileer_args);
+
+  $brick_labels = array(
+    'name' => esc_html_x('Legacy Wall Bricks', 'post type name', 'afspacemuseum'),
+    'singular_name' => esc_html_x('Legacy Wall Brick', 'post type singular name', 'afspacemuseum'),
+    'menu_name' => esc_html_x('Legacy Wall', 'post type menu name', 'afspacemuseum'),
+    'add_new_item' => esc_html__('Add New Brick', 'afspacemuseum'),
+    'search_items' => esc_html__('Search Bricks', 'afspacemuseum'),
+    'edit_item' => esc_html__('Edit Brick', 'afspacemuseum'),
+    'view_item' => esc_html__('View Brick', 'afspacemuseum'),
+    'all_items' => esc_html__('All Bricks', 'afspacemuseum'),
+    'new_item' => esc_html__('New Brick', 'afspacemuseum'),
+    'not_found' => esc_html__('No Bricks Found', 'afspacemuseum')
+  );
+
+  $brick_args = array(
+    'labels' => $brick_labels,
+    'capability_type' => 'post',
+    'public' => true,
+    'menu_position' => 10,
+    'menu_icon' => 'dashicons-layout',
+    'query_var' => 'brick',
+    'has_archive' => false,
+    'show_in_rest' => true,
+    'supports' => array(
+      'title',
+      'custom-fields',
+      'revisions',
+      'thumbnail'
+    )
+  );
+  register_post_type('brick', $brick_args);
+
+  register_taxonomy(
+    'company',
+    'brick',
+    array(
+      'hierarchical' => true,
+      'show_admin_column' => true,
+      'public' => true,
+      'show_in_rest' => true,
+      'labels' => array(
+        'name' => esc_html__('Companies', 'afspacemuseum'),
+        'singular_name' => esc_html__('Company', 'afspacemuseum'),
+        'all_items' => esc_html__('All Companies', 'afspacemuseum'),
+        'edit_item' => esc_html__('Edit Company', 'afspacemuseum'),
+        'view_item' => esc_html__('View Company', 'afspacemuseum'),
+        'update_item' => esc_html__('Update Company', 'afspacemuseum'),
+        'add_new_item' => esc_html__('Add New Company', 'afspacemuseum'),
+        'parent_item' => esc_html__('Parent Company', 'afspacemuseum'),
+        'search_items' => esc_html__('Search Companies', 'afspacemuseum'),
+        'popular_items' => esc_html__('Popular Companies', 'afspacemuseum'),
+        'add_or_remove_item' => esc_html__('Add or Remove Company', 'afspacemuseum'),
+        'not_found' => esc_html__('No Companies Found', 'afspacemuseum'),
+        'back_to_items' => esc_html__('Back to Companies', 'afspacemuseum')
+      )
+    )
+  );
 }

@@ -1,19 +1,31 @@
-.marble{
+#legacy-wall{
+  &.container-fluid{
+    max-width: 1680px;
+  }
+}
+
+.wall{
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.brick{
   background-image: url(images/marble.jpg);
   background-repeat: repeat;
   background-size: cover;
   background-position: center;
-  border: 20px outset #eaeaea;
-  padding: 30px;
+  border: 10px outset #eaeaea;
+  padding: 20px 14px;
   text-align: center;
-  margin: 20px;
-  max-width: 400px;
+  margin-bottom: 10px;
+  width: 400px;
 
   .in-memoriam,
   .company-branch{
     display: block;
     color: #000;
     font-style: italic;
+    font-size: 14px;
   }
 
   h5{
@@ -23,23 +35,36 @@
     margin-bottom: 0;
   }
 
-  &.marble-small{
+  &.brick-small{
     h5{
       font-size: 26px;
     }
 
-    &.marble-logo{
+    &.brick-logo{
       .media-body{
         text-align: left;
       }
     }
   }
 
-  &.marble-large{
+  &.brick-large{
     img{
       margin-left: auto;
       margin-right: auto;
       margin-bottom: 20px;
     }
+  }
+}
+
+.wall-filters{
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 60px;
+  display: flex;
+  justify-content: center;
+
+  .form-control{
+    margin-left: 15px;
   }
 }
