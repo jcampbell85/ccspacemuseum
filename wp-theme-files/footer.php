@@ -180,6 +180,10 @@
     if(is_page('volunteer')){
       get_template_part('partials/modal', 'volunteers');
     }
+
+    if(is_page('legacy-wall')){
+      get_template_part('partials/modal', 'wall');
+    }
   ?>
 
   <?php get_template_part('partials/sprites.svg'); ?>
