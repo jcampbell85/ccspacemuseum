@@ -19,6 +19,9 @@
   text-align: center;
   margin-bottom: 10px;
   width: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 
   .in-memoriam,
   .company-branch{
@@ -36,6 +39,8 @@
   }
 
   &.brick-small{
+    min-height: 133px;
+
     h5{
       font-size: 26px;
     }
@@ -48,10 +53,44 @@
   }
 
   &.brick-large{
+    min-height: 220px;
+
     img{
       margin-left: auto;
       margin-right: auto;
       margin-bottom: 20px;
+    }
+  }
+
+  .see-bio{
+    display: inline-block;
+    position: absolute;
+    right: 10px;
+    bottom: 6px;
+    opacity: .5;
+  }
+
+  .icon-see-bio{
+    fill: #000;
+    height: 20px;
+    width: 20px;
+  }
+
+  &>a{
+    text-decoration: none;
+
+    .in-memoriam,
+    .company-branch{
+      font-weight: $font-weight-normal;
+    }
+
+    &:hover,
+    &:focus{
+      text-decoration: none;
+
+      .see-bio{
+        opacity: 1;
+      }
     }
   }
 }
@@ -66,5 +105,64 @@
 
   .form-control{
     margin-left: 15px;
+  }
+}
+
+#wall-modal{
+  .modal-content{
+    background-image: url(images/marble.jpg);
+    background-repeat: repeat;
+    background-size: cover;
+    background-position: center center;
+  }
+
+  .modal-header{
+    padding-top: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .modal-body{
+    color: #000;
+    padding-top: 0;
+    padding-bottom: 60px;
+
+    hr{
+      border-color: #000;
+    }
+  }
+
+  .bio-photo-logo{
+    position: relative;
+    box-shadow: 0px 2px 8px rgba(0,0,0,.3);
+    border-radius: 4px;
+
+    #bio-photo{
+      border-radius: 4px;
+    }
+
+    #bio-logo{
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 20%;
+      height: auto;
+      background-color: #fff;
+    }
+  }
+
+  #bio-memoriam{
+    display: block;
+ }
+
+  #bio-name{
+    display: block;
+    font-weight: $font-weight-black;
+    margin-bottom: 5px;
+    font-size: 32px;
+  }
+
+  #bio-company{
+    font-size: 26px;
   }
 }
