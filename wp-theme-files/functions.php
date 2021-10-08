@@ -38,6 +38,14 @@ function afspacemuseum_scripts(){
   );
 
   wp_register_script(
+    'isotope',
+    'https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js',
+    array('jquery'),
+    '',
+    true
+  );
+
+  wp_register_script(
     'afspacemuseum-scripts',
     get_stylesheet_directory_uri() . '/js/custom-scripts.min.js',
     array('jquery', 'bootstrap-scripts'),
@@ -47,6 +55,9 @@ function afspacemuseum_scripts(){
 
   wp_enqueue_script('bootstrap-popper');
   wp_enqueue_script('bootstrap-scripts');
+  if(is_page('legacy-wall')){
+    wp_enqueue_script('isotope');
+  }
   wp_enqueue_script('afspacemuseum-scripts');
 
   wp_localize_script('afspacemuseum-scripts', 'afspacemuseum_settings', array(
