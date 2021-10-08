@@ -1,5 +1,5 @@
 <?php
-  $brick_class = array('brick', 'brick-large', $letter);
+  $brick_class = array('brick', 'brick-large', $args['letter']);
   if($args['company_slug'] !== ''){
     array_push($brick_class, $args['company_slug']);
   }
@@ -9,7 +9,7 @@
 
 <div class="<?php echo esc_attr($brick_class); ?>"
     data-date="<?php echo esc_attr($args['date']); ?>"
-    data-name="<?php echo esc_attr($args['last_name']); ?>">
+    data-name="<?php echo esc_attr(strtoupper($args['last_name'])); ?>">
   <?php if($args['photo_bio'] == 'yes'): ?>
     <a href="#wall-modal"
         data-toggle="modal"
@@ -23,7 +23,7 @@
 
   <?php if($args['company_logo_url'] !== ''): ?>
     <img src="<?php echo esc_url($args['company_logo_url']); ?>" 
-        class="" 
+        class="company-logo" 
         alt="<?php echo esc_attr($args['company_name']); ?>" />
   <?php endif; ?>
 
