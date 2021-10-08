@@ -13,9 +13,9 @@
     </article>
   </div>
 
-  <img src="<?php echo get_stylesheet_directory_uri(); ?>/images/Banner_LegacyWall.jpeg" class="w-100 my-5" alt="Legacy Wall" />
 
   <section id="legacy-wall" class="container-fluid">
+    <img src="<?php echo get_stylesheet_directory_uri(); ?>/images/Banner_LegacyWall.jpeg" class="w-100 my-5" alt="Legacy Wall" />
     <div class="wall-filters">
       <select class="sort-by form-control">
         <option value="">Sort By</option>
@@ -53,15 +53,18 @@
         $bricks = new WP_Query(array(
           'post_type' => 'brick',
           'posts_per_page' => -1,
-          'post_status' => 'publish'
+          'post_status' => 'publish',
+          'meta_key' => 'last_name',
+          'orderby' => 'meta_value',
+          'order' => 'ASC'
         ));
 
         if($bricks->have_posts()){
           while($bricks->have_posts()){
-            the_post();
+            $bricks->the_post();
 
             $last_name = get_field('last_name');
-            $letter = $last_name[0];
+            $letter = strtolower($last_name[0]);
 
             $company = get_the_terms(get_the_ID(), 'company');
             $company_slug = '';
@@ -73,7 +76,7 @@
               $company_name = $company[0]->name;
 
               $logo = get_field('company_logo', 'company_' . $company[0]->term_id);
-              $company_logo_url = $logo['url'];
+              $company_logo_url = $logo['sizes']['wall-logo'];
             }
             else{
               //they couldn't find their company in the list, or they selected other
@@ -83,11 +86,12 @@
 
               if($other_company){
                 $company_name = $other_company;
-                $company_slug = sanitize_title($other_company);
+                //$company_slug = sanitize_title($other_company);
+                $company_slug = 'other';
               }
 
               if($other_company_logo){
-                $company_logo_url = $other_company_logo['url'];
+                $company_logo_url = $other_company_logo;
               }
             }
 
@@ -98,11 +102,13 @@
             if($photo_bio == 'yes'){
               $bio = get_field('bio');
               $photo = get_field('photo');
-              $photo_url = $photo['url'];
+              if($photo){
+                $photo_url = $photo;
+              }
             }
 
             $in_memoriam = '';
-            if(get_field('in_memoriam')){
+            if(get_field('in_memoriam') == 'yes'){
               $in_memoriam = esc_html__('In Memoriam', 'afspacemuseum');
             }
 
