@@ -45,15 +45,13 @@
       font-size: 26px;
     }
 
-    &.brick-logo{
-      .media-body{
-        text-align: left;
-      }
+    .media-body{
+      text-align: left;
     }
   }
 
   &.brick-large{
-    min-height: 220px;
+    min-height: 276px;
 
     img{
       margin-left: auto;
@@ -68,6 +66,11 @@
     right: 10px;
     bottom: 6px;
     opacity: .5;
+  }
+
+  .company-logo{
+    width: 75px;
+    height: auto;
   }
 
   .icon-see-bio{
@@ -164,5 +167,22 @@
 
   #bio-company{
     font-size: 26px;
+  }
+}
+
+.btn-alt{
+  .icon-cart{
+    height: 18px;
+    width: 18px;
+    fill: #fff;
+    margin-left: 10px;
+    margin-top: -3px;
+  }
+
+  &:hover,
+  &:focus{
+    .icon-cart{
+      fill: $color-alt;
+    }
   }
 }
