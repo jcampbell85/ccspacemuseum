@@ -80,4 +80,67 @@ jQuery(document).ready(function($){
       }
     });
   });
+
+  var $wall = $('.wall').isotope({
+    itemSelector: '.brick',
+    layoutMode: 'masonry',
+    masonry: {
+      //columnWidth: 400,
+      gutter: 10,
+      fitWidth: true,
+      horizontalOrder: true
+    },
+    getSortData: {
+      name: '[data-name]',
+      nameDesc: '[data-name]',
+      date: '[data-date] parseInt',
+      dateDesc: '[data-date] parseInt'
+    }
+  });
+
+  $('.alpha-filters').on('change', function(){
+    var alphaFilter = this.value;
+    $wall.isotope({ filter: alphaFilter });
+  });
+
+  $('.branch-filters').on('change', function(){
+    var branchFilter = this.value;
+    $wall.isotope({ filter: branchFilter });
+  });
+
+  $('.sort-by').on('change', function(){
+    var sortByValue = this.value;
+    var sortByAsc = true;
+    if(sortByValue == 'nameDesc' || sortByValue == 'dateDesc'){
+      sortByAsc = false;
+    }
+
+    $wall.isotope({ sortBy: sortByValue, sortAscending: sortByAsc });
+  });
+
+  $('#wall-modal').on('show.bs.modal', function(event){
+    var brick = $(event.relatedTarget);
+    var modal = $(this);
+
+    var bioPhoto = brick.data('bio_photo');
+    var bioLogo = brick.data('bio_logo');
+    var bioMemoriam = brick.data('bio_memoriam');
+    var bioName = brick.data('bio_name');
+    var bioCompany = brick.data('bio_company');
+    var bio = brick.data('bio');
+
+    modal.find('#bio-photo').attr('src', bioPhoto);
+
+    if(bioLogo !== ''){
+      modal.find('#bio-logo').html('<img src="' + bioLogo + '" />');
+    }
+    else{
+      modal.find('#bio-logo').html('');
+    }
+
+    modal.find('#bio-memoriam').text(bioMemoriam);
+    modal.find('#bio-name').text(bioName);
+    modal.find('#bio-company').text(bioCompany);
+    modal.find('#bio').html(bio);
+  });
 });

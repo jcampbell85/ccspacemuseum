@@ -161,7 +161,7 @@ if(have_rows('hero_style', $field_location)){
 
           $hero_link = get_sub_field('hero_caption_link');
         ?>
-        <section id="hero" class="hero" style="background-image:url(<?php echo esc_url($hero_image['url']); ?>); <?php echo esc_attr($hero_image_css); ?>">
+        <section id="hero" class="hero<?php if(is_page('legacy-wall')){ echo ' hero-overlay'; } ?>" style="background-image:url(<?php echo esc_url($hero_image['url']); ?>); <?php echo esc_attr($hero_image_css); ?>">
           <div class="container">
             <div class="hero-caption">
               <div class="row">
