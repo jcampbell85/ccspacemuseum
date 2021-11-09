@@ -23,13 +23,13 @@
 
   <div class="media">
 
-    <?php if($args['company_logo_url'] !== ''): ?>
+    <?php if($args['company_logo_url'] !== '' && $args['company_logo_url'] !== null): ?>
       <img src="<?php echo esc_url($args['company_logo_url']); ?>" 
           class="company-logo align-self-center mr-3" 
           alt="<?php echo esc_attr($args['company_name']); ?>" />
     <?php endif; ?>
 
-    <div class="media-body<?php if($args['company_logo_url'] == ''){ echo ' text-center'; } ?>">
+    <div class="media-body align-self-center<?php if($args['company_logo_url'] == ''){ echo ' text-center'; } ?>">
       <?php if($args['in_memoriam'] !== ''): ?>
         <span class="in-memoriam"><?php echo esc_html($args['in_memoriam']); ?></span>
       <?php endif; ?>
