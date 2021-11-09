@@ -12,7 +12,7 @@
               <div class="col-lg-5">
                 <div class="bio-photo-logo">
                   <img src="" id="bio-photo" class="img-block mx-auto" alt="" />
-                  <span id="bio-logo"></span>
+                  <!--<span id="bio-logo"></span>-->
                 </div>
               </div>
               <div class="col-lg-7">
